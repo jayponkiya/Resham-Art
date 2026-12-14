@@ -1,0 +1,39 @@
+/* Custom cursor (assets/js/cursor.js). Only active when html.has-custom-cursor is set: hover + fine pointer, no reduced motion. */
+.cursor { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; opacity: 0; transition: opacity .25s; contain: layout style; }
+.cursor.is-on { opacity: 1; }
+.cursor.is-hidden { opacity: 0; }
+.cursor__dot, .cursor__trail { position: absolute; left: 0; top: 0; pointer-events: none; }
+.cursor__dot { width: 0; height: 0; }
+.cursor__bg {
+  position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary);
+  transform: scale(calc(var(--k, 1) * var(--press, 1))); transition: transform .35s cubic-bezier(.22,1.2,.36,1), background .25s;
+}
+.cursor__label {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(.6); opacity: 0; white-space: nowrap;
+  font: 700 .7rem/1 var(--font-body, system-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--on-primary);
+  transition: opacity .2s, transform .3s cubic-bezier(.22,1.2,.36,1);
+}
+.cursor__trail { border-radius: 50%; will-change: transform; }
+.cursor__trail:nth-child(2) { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: color-mix(in srgb, var(--primary) 85%, var(--plum)); opacity: .7; }
+.cursor__trail:nth-child(3) { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: color-mix(in srgb, var(--primary) 65%, var(--plum)); opacity: .55; }
+.cursor__trail:nth-child(4) { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: color-mix(in srgb, var(--primary) 45%, var(--plum)); opacity: .4; }
+.cursor__trail:nth-child(5) { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: color-mix(in srgb, var(--primary) 25%, var(--plum)); opacity: .28; }
+.cursor__trail:nth-child(6) { width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--plum); opacity: .18; }
+
+/* links and buttons: 48px inverting ring */
+.cursor.is-link { mix-blend-mode: difference; }
+.cursor.is-link .cursor__bg { --k: 4.8; background: var(--surface); }
+.cursor.is-link .cursor__trail { opacity: 0; }
+/* "View" / "Drag" label on images and slider cards */
+.cursor.is-label .cursor__bg { --k: 8; }
+.cursor.is-label .cursor__label { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.cursor.is-label .cursor__trail { opacity: 0; }
+.cursor.is-down { --press: .8; }
+.cursor.is-down.is-link .cursor__bg { --press: .85; }
+
+/* hide the native cursor everywhere except text inputs */
+html.has-custom-cursor, html.has-custom-cursor *:not(input):not(textarea):not(select):not([contenteditable="true"]) { cursor: none !important; }
+html.has-custom-cursor input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), html.has-custom-cursor textarea { cursor: text; }
+html.has-custom-cursor select { cursor: pointer; }
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor { display: none; } }

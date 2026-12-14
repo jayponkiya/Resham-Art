@@ -1,0 +1,27 @@
+/* Stats block with odometer counters (assets/js/stats.js). One block per page, built by scripts/build-stats.js. */
+.stats2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.stats2__item {
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; min-width: 0;
+  padding: clamp(24px, 5vw, 48px) 12px; text-align: center;
+  border-top: 1px solid var(--border);
+}
+.stats2__item:nth-child(-n+2) { border-top: 0; }
+.stats2__item:nth-child(even) { border-left: 1px solid var(--border); }
+@media (min-width: 992px) {
+  .stats2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .stats2__item { border-top: 0; }
+  .stats2__item + .stats2__item { border-left: 1px solid var(--border); }
+}
+.odo {
+  display: inline-flex; align-items: baseline; justify-content: center; white-space: nowrap;
+  font-family: var(--font-heading); font-size: clamp(1.5rem, 3.3vw, 3rem); font-weight: 800; line-height: 1;
+  font-variant-numeric: tabular-nums; letter-spacing: 0;
+}
+.odo__d { display: inline-block; position: relative; width: var(--dw, .8em); height: 1.1em; overflow: hidden; text-align: center; }
+.odo__col { position: relative; top: 0; display: flex; flex-direction: column; }
+.odo__col i { display: block; flex: none; height: 1.1em; line-height: 1.1em; font-style: normal; }
+.odo__sep { display: inline-block; width: .32em; text-align: center; }
+.odo__suf { display: inline-block; margin-left: .04em; transform-origin: 30% 80%; }
+.stats2__label { font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text); }
+.stats2__note { font: 700 .72rem var(--font-mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--primary-text); }
+@media (max-width: 575px) { .stats2__label { font-size: .72rem; letter-spacing: .08em; }  }

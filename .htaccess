@@ -1,0 +1,88 @@
+# Resham Art: Apache (typical shared hosting). Not tested on a live server; test after upload.
+
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+
+# ---- Redirects: force HTTPS and non-www in a single hop
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # /index.html -> /
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [L,R=301]
+
+  # Never serve build files, source scripts, partials, private originals or dotfiles
+  RewriteRule ^_private(/|$) - [F,L]
+  RewriteRule ^(scripts|partials|node_modules)(/|$) - [F,L]
+  RewriteRule ^services/_template\.html$ - [F,L]
+  RewriteRule ^style-guide\.html$ - [R=404,L]
+  RewriteRule (^|/)\.(?!well-known) - [F,L]
+  RewriteRule ^(package(-lock)?\.json|README\.md|SEO-CHECKLIST\.md|\.env(\..*)?)$ - [F,L]
+</IfModule>
+
+# ---- Hotlink protection: client logos and portfolio images may only be loaded by reshamart.in (empty referers stay allowed
+# so direct visits, privacy tools and search engine crawlers keep working). Raises the effort, does not stop screenshots.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} ^/assets/images/(clients|portfolio|work)/ [NC]
+  RewriteCond %{HTTP_REFERER} !^$
+  RewriteCond %{HTTP_REFERER} !^https?://(www\.)?reshamart\.in(/|$) [NC]
+  RewriteRule \.(png|jpe?g|webp|svg|gif)$ - [F,NC,L]
+</IfModule>
+
+# ---- Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/ld+json application/manifest+json application/xml image/svg+xml
+</IfModule>
+
+# ---- Types
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/webp .webp
+  AddType image/svg+xml .svg .svgz
+  AddType font/woff2 .woff2
+</IfModule>
+
+# ---- Browser caching
+# CSS/JS filenames are not fingerprinted, so keep them to one week. Images and fonts can be cached longer.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 week"
+  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType application/xml "access plus 1 day"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType application/manifest+json "access plus 1 week"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|jpe?g|png|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|webmanifest)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+
+  # Basic security headers
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>

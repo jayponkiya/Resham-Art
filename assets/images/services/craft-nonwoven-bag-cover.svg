@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Craft and Nonwoven Bag illustration">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D1426"/><stop offset="1" stop-color="#0E0912"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8274F"/><stop offset="1" stop-color="#6A3469"/></linearGradient>
+<radialGradient id="g1" cx=".85" cy=".05" r=".85"><stop offset="0" stop-color="#C8274F" stop-opacity=".38"/><stop offset="1" stop-color="#C8274F" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx=".05" cy=".98" r=".75"><stop offset="0" stop-color="#6A3469" stop-opacity=".5"/><stop offset="1" stop-color="#6A3469" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#g1)"/><rect width="800" height="600" fill="url(#g2)"/>
+<g transform="translate(0.0 0.0) scale(1.000)"><path d="M320 210Q320 90 400 90T480 210" fill="none" stroke="#9B744B" stroke-width="12" stroke-linecap="round"/><g transform="" filter="url(#sh)"><path d="M240 200H560L580 500H220Z" fill="#C69A6B" /><path d="M240 200H560L566 262H234Z" fill="rgba(0,0,0,.12)" /><circle cx="400" cy="360" r="74" fill="#F4EEF7" /><g transform="translate(364 324) scale(0.72)"><rect x="0" y="0" width="100" height="100" rx="16" fill="url(#ac)" /><path d="M26 20h34v26H26zM50 46h26v14c0 12-8 18-20 20l18 12H46L32 78V46z" fill="#fff" /></g><rect x="330" y="440" width="140" height="12" rx="6" fill="rgba(58,42,71,.6)" /></g></g>
+</svg>

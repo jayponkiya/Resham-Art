@@ -1,0 +1,63 @@
+/* Typography: option 3 (chosen by the client). Tokens: --font-heading, --font-body, --font-accent. */
+
+/* OPTION 3: Archivo Black + DM Sans, accent = Londrina Outline */
+:root {
+  --font-heading: "Archivo Black", "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-accent: "Londrina Outline", "Archivo Black", system-ui, sans-serif;
+  font-synthesis: none;
+  --font-head: var(--font-heading);
+}
+
+/* Wide display faces: calmer tracking and line-height, long words may wrap instead of overflowing */
+
+html :is(h1, h2, h3, h4) { font-weight: 400; letter-spacing: -0.005em; line-height: 1.08; overflow-wrap: anywhere; }
+
+/* ===== Utilities ===== */
+.text-outline,
+.text-outline-primary {
+  font-family: var(--font-accent);
+  color: var(--plum); /* fallback for browsers without text stroke */
+}
+@supports (-webkit-text-stroke: 1px #000) {
+  .text-outline { color: transparent; -webkit-text-stroke: 1.5px var(--plum); }
+  .text-outline-primary { color: transparent; -webkit-text-stroke: 1.5px var(--primary); }
+}
+.text-outline-primary { color: var(--primary); }
+.text-gradient {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--primary); /* fallback */
+}
+/* The page-title highlight word becomes an outlined accent word */
+.hl.text-outline-primary { background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+@supports (-webkit-text-stroke: 1px #000) {
+  .hl.text-outline-primary { -webkit-text-fill-color: transparent; }
+}
+.word.text-outline-primary { overflow: hidden; }
+
+/* Outline faces already draw the outline: no extra stroke, colour comes from the text colour */
+html :is(.text-outline, .text-outline-primary, .hl.text-outline-primary) {
+  -webkit-text-stroke: 0;
+  -webkit-text-fill-color: currentColor;
+}
+html .text-outline { color: var(--plum); }
+html :is(.text-outline-primary) { color: var(--primary); }
+
+/* Big outlined numbers, years and watermark words use the accent face */
+
+/* Safety for wide display faces on small screens */
+:is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
+@media (max-width: 575px) {
+  h1 .hl { display: inline; }
+  h1 .hl::after { display: none; }
+}
+/* Fit rules so every option stays inside its column (1fr columns can grow to min-content) */
+.tl2__item { min-width: 0; }
+@media (min-width: 1100px) { :is(ul, ol).tl2__list { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .tl2__year { font-size: clamp(2.2rem, 3.6vw, 3.6rem); } }
+.tl2__item { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { .tl2__year { font-size: clamp(2rem, 3.2vw, 3.2rem); } }
+.tl2-section { overflow-x: clip; }

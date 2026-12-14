@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Pouch Packaging illustration">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D1426"/><stop offset="1" stop-color="#0E0912"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8274F"/><stop offset="1" stop-color="#6A3469"/></linearGradient>
+<radialGradient id="g1" cx=".85" cy=".05" r=".85"><stop offset="0" stop-color="#C8274F" stop-opacity=".38"/><stop offset="1" stop-color="#C8274F" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx=".05" cy=".98" r=".75"><stop offset="0" stop-color="#6A3469" stop-opacity=".5"/><stop offset="1" stop-color="#6A3469" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#g1)"/><rect width="800" height="600" fill="url(#g2)"/>
+<g transform="translate(0.0 0.0) scale(1.000)"><g transform="" filter="url(#sh)"><path d="M270 100H530L548 150V440Q548 500 488 500H312Q252 500 252 440V150Z" fill="url(#ac)" /><rect x="252" y="100" width="296" height="36" rx="6" fill="rgba(0,0,0,.28)" /><path d="M262 160H538" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-dasharray="3 6"/><rect x="318" y="250" width="164" height="120" rx="18" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><g transform="translate(352 190) scale(0.56)"><rect x="0" y="0" width="100" height="100" rx="16" fill="rgba(255,255,255,.95)" /><path d="M26 20h34v26H26zM50 46h26v14c0 12-8 18-20 20l18 12H46L32 78V46z" fill="#C8274F" /></g><rect x="318" y="392" width="164" height="12" rx="6" fill="rgba(255,255,255,.9)" /><rect x="340" y="416" width="120" height="8" rx="4" fill="rgba(255,255,255,.6)" /><path d="M262 470Q400 520 538 470" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="6"/></g></g>
+</svg>

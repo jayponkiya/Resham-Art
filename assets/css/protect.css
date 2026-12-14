@@ -1,0 +1,24 @@
+/* Deterrents for client logos and client work (assets/js/protect.js). Not a guarantee: screenshots cannot be prevented. */
+
+/* client logos are CSS backgrounds, never <img> */
+.logo-img { display: block; background-repeat: no-repeat; background-position: center; background-size: contain; pointer-events: none; }
+.logo-box { position: relative; }
+.logo-box .logo-img { position: absolute; inset: 18px 22px; transition: transform .5s cubic-bezier(.22,.8,.3,1); }
+.slider--logos .slide__box:hover .logo-img { transform: scale(1.06); }
+.home .marquee__track .logo-img { height: 44px; aspect-ratio: var(--ar, 4 / 1); filter: brightness(0); opacity: .6; transition: opacity .3s; }
+.home .marquee__track li:hover .logo-img { opacity: 1; }
+
+/* no selecting, no iOS callout, no dragging of images; the image layer ignores the pointer, an overlay sits on top */
+:is(.logo-img, .logo-box, .slide__box, .show__card, .pf-card, .lightbox__figure) {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+:is(.slide__box, .show__card, .pf-card, .lightbox__figure, .marquee) img { pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.slide__box::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.show__media::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+.lightbox__figure { position: relative; }
+.lightbox__figure::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+
+@media print {
+  .logo-img, .logo-box, .slider--logos, .marquee { display: none !important; }
+  .slider--logos, .marquee { visibility: hidden !important; height: 0 !important; overflow: hidden !important; }
+}

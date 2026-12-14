@@ -1,0 +1,96 @@
+/* Design tokens: single source of truth. Never hardcode colors elsewhere. */
+:root {
+  /* Colors */
+  --bg: #F7F6F9;
+  --bg-2: #EFEDF3;
+  --surface: #FFFFFF;
+  --surface-2: #F3F0F6;
+  --border: #E2DDE8;
+  --primary: #C8274F;
+  --primary-hover: #A81F41;
+  --primary-text: #A81F41; /* primary tint for text on dark surfaces, AA on all surfaces */
+  --plum: #6A3469;
+  --plum-deep: #2A1230;
+  --on-dark: #F4EEF7;
+  --on-dark-muted: #CDBFD6;
+  --on-dark-border: #4A2B50;
+  --on-dark-accent: #F26B87;
+  --plum-light: #8A5A89;
+  --text: #1B1220;
+  --muted: #6B6275;
+  --grad: linear-gradient(135deg,#C8274F,#6A3469);
+  --whatsapp: #25D366;
+  --whatsapp-hover: #1EBE5A;
+  --on-whatsapp: #07210F;
+
+  --on-primary: #FFFFFF;
+  --cmyk-c: #00AEEF;
+  --cmyk-m: #EC008C;
+  --cmyk-y: #FFE600;
+  --cmyk-k: #1A1A1A;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --paper: #FBF8F3;
+  --paper-line: #B9AFA3;
+  --star: #B7791F;
+  --ink-rgb: 27 18 32;
+  --white-rgb: 255 255 255;
+  --primary-rgb: 200 39 79;
+  --plum-rgb: 106 52 105;
+  --cmyk-c-rgb: 0 174 239;
+  --cmyk-m-rgb: 236 0 140;
+  --live-rgb: 47 212 126;
+  --header-bg: color-mix(in srgb, var(--bg) 82%, transparent);
+  --overlay: color-mix(in srgb, var(--bg) 75%, transparent);
+
+  /* Typography */
+  --font-head: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-h1: clamp(2.5rem, 5vw, 4.5rem);
+  --fs-h2: clamp(1.8rem, 3.5vw, 3rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --lh-body: 1.6;
+  --lh-head: 1.15;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-img: 24px;
+  --r-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgb(var(--ink-rgb) / 0.06);
+  --shadow-md: 0 10px 30px rgb(var(--ink-rgb) / 0.08);
+  --shadow-lg: 0 20px 50px rgb(var(--ink-rgb) / 0.14);
+  --shadow-glow: 0 0 0 1px rgb(var(--primary-rgb) / 0.3), 0 8px 32px rgb(var(--primary-rgb) / 0.25);
+
+  /* Layout */
+  --container: 1600px;
+  --gutter: 1.25rem;
+  --header-h: 80px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms var(--ease);
+  --t-base: 300ms var(--ease);
+  --t-slow: 600ms var(--ease);
+
+  /* Z-index */
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-skip: 1000;
+}

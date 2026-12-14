@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Gift Voucher illustration">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D1426"/><stop offset="1" stop-color="#0E0912"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8274F"/><stop offset="1" stop-color="#6A3469"/></linearGradient>
+<radialGradient id="g1" cx=".85" cy=".05" r=".85"><stop offset="0" stop-color="#C8274F" stop-opacity=".38"/><stop offset="1" stop-color="#C8274F" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx=".05" cy=".98" r=".75"><stop offset="0" stop-color="#6A3469" stop-opacity=".5"/><stop offset="1" stop-color="#6A3469" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#g1)"/><rect width="800" height="600" fill="url(#g2)"/>
+<g transform="translate(0.0 0.0) scale(1.000)"><g transform="rotate(-4 400 300)" filter="url(#sh)"><rect x="150" y="180" width="500" height="240" rx="20" fill="url(#ac)" /><circle cx="150" cy="300" r="22" fill="#17101F" /><circle cx="650" cy="300" r="22" fill="#17101F" /><path d="M520 190V410" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-dasharray="10 10"/><rect x="205" y="232" width="90" height="70" rx="8" fill="#fff" /><rect x="205" y="258" width="90" height="10" rx="0" fill="#C8274F" /><rect x="244" y="232" width="12" height="70" rx="0" fill="#C8274F" /><path d="M250 232q-26-28-6-34q16-2 6 34zM250 232q26-28 6-34q-16-2-6 34z" fill="#fff" /><text x="325" y="280" font-family="Syne,Inter,Arial,sans-serif" font-weight="800" font-size="44" fill="#fff" letter-spacing="3">GIFT</text><text x="325" y="328" font-family="Syne,Inter,Arial,sans-serif" font-weight="800" font-size="32" fill="rgba(255,255,255,.85)" letter-spacing="4">VOUCHER</text><rect x="550" y="230" width="70" height="14" rx="7" fill="rgba(255,255,255,.85)" /><rect x="550" y="262" width="60" height="8" rx="4" fill="rgba(255,255,255,.6)" /><rect x="550" y="282" width="70" height="8" rx="4" fill="rgba(255,255,255,.6)" /></g></g>
+</svg>

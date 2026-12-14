@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Dangler illustration">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D1426"/><stop offset="1" stop-color="#0E0912"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8274F"/><stop offset="1" stop-color="#6A3469"/></linearGradient>
+<radialGradient id="g1" cx=".85" cy=".05" r=".85"><stop offset="0" stop-color="#C8274F" stop-opacity=".38"/><stop offset="1" stop-color="#C8274F" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx=".05" cy=".98" r=".75"><stop offset="0" stop-color="#6A3469" stop-opacity=".5"/><stop offset="1" stop-color="#6A3469" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="13" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#g1)"/><rect width="800" height="600" fill="url(#g2)"/>
+<g transform="translate(0.0 0.0) scale(1.000)"><path d="M400 20V120" stroke="#B5A8C0" stroke-width="5"/><path d="M386 120Q400 98 414 120" fill="none" stroke="#B5A8C0" stroke-width="5"/><g transform="rotate(13 560 300)" filter="url(#sh)"><rect x="470" y="140" width="190" height="320" rx="20" fill="#251A31" /></g><g transform="rotate(-3 400 280)" filter="url(#sh)"><rect x="290" y="120" width="220" height="370" rx="24" fill="url(#ac)" /><circle cx="400" cy="168" r="16" fill="#0E0912" /><text x="400" y="270" font-family="Syne,Inter,Arial,sans-serif" font-weight="800" font-size="56" fill="#fff" text-anchor="middle" letter-spacing="4">SALE</text><rect x="330" y="296" width="140" height="12" rx="6" fill="rgba(255,255,255,.85)" /><circle cx="400" cy="380" r="52" fill="#fff" /><text x="400" y="396" font-family="Syne,Inter,Arial,sans-serif" font-weight="800" font-size="40" fill="#C8274F" text-anchor="middle">50%</text><rect x="340" y="450" width="120" height="10" rx="5" fill="rgba(255,255,255,.6)" /></g></g>
+</svg>
