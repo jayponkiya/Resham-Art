@@ -570,8 +570,7 @@ svg.arr { display: inline-block; width: 1.1em; height: 1.1em; flex: none; vertic
   background: var(--plum-deep); color: var(--text);
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
-@media (hover: none), (pointer: coarse) { .cursor,
-[data-cursor] { display: none !important; } }
+@media (hover: none), (pointer: coarse) { .cursor { display: none !important; } }
 
 /* Footer logo sits on a small white rounded card (dark footer) */
 .site-footer__col--about .site-header__logo { padding: 10px 16px; border-radius: 16px; background: var(--on-primary); box-shadow: var(--shadow-sm); }
@@ -625,3 +624,28 @@ html .mobile-menu .btn.btn--call { background: var(--surface); color: var(--text
 html .mobile-menu .btn.btn--call:hover { background: var(--plum); color: var(--on-primary); }
 
 .site-footer__note { margin: 0 0 var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border); font-size: .8rem; text-align: center; color: var(--muted); }
+
+
+/* Services mega menu shows only the main categories: compact single list under the Services link */
+.nav__item--dropdown { position: relative; }
+.nav__item--dropdown .mega { left: 50%; width: 340px; }
+.nav__item--dropdown .mega__inner { padding: var(--space-3); }
+.nav__item--dropdown .mega__cats { display: block; min-height: 0; }
+.nav__item--dropdown .mega__cat { display: block; }
+.nav__item--dropdown .mega__cat + .mega__cat { margin-top: 4px; }
+.nav__item--dropdown .mega__panel { display: none !important; }
+.nav__item--dropdown .mega__tab { width: 100%; }
+.nav__item--dropdown .mega__foot { margin-top: var(--space-2); padding: var(--space-3) var(--space-2) 0; flex-direction: column; align-items: stretch; text-align: center; }
+.nav__item--dropdown .mega__foot p { display: none; }
+
+/* Desktop: round "Since 1991" seal sits at the top-right of the page (not part of the fixed header, so it scrolls away).
+   While the page is at the top the header pill leaves room for it. */
+.page-seal { display: none; }
+@media (min-width: 992px) {
+  .site-header__since { display: none; }
+  .page-seal { display: block; position: absolute; z-index: 40; top: 6px; right: var(--gutter); width: 112px; height: 112px; filter: drop-shadow(0 8px 16px rgb(var(--ink-rgb) / .25)); pointer-events: none; }
+  .site-header .site-header__inner { transition: padding-right .35s; }
+  .site-header .site-header__inner::before { transition: right .35s, background .35s, border-color .35s, box-shadow .35s; }
+  .site-header:not(.is-scrolled) .site-header__inner { padding-right: calc(var(--gutter) + 18px + 128px); }
+  .site-header:not(.is-scrolled) .site-header__inner::before { right: calc(var(--gutter) + 124px); }
+}

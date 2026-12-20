@@ -1,0 +1,10 @@
+/* Header is transparent over every page banner until the page is scrolled; the first section runs underneath it */
+.site-header:not(.is-scrolled) .site-header__inner::before { background: transparent; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site-header__inner::before { transition: background .35s, border-color .35s, box-shadow .35s; }
+#main:has(> .hx:first-child, > .page-hero:first-child, > .nf:first-child, > .sd:first-child, > .mvv:first-child) { margin-top: calc(var(--header-h) * -1); }
+#main > .page-hero:first-child { padding-top: calc(var(--space-8) + var(--header-h)); }
+#main > .page-hero--md:first-child { padding-top: calc(var(--space-7) + var(--header-h)); }
+#main > .nf:first-child { padding-top: calc(var(--header-h) + 2rem); }
+#main > .hx:first-child { min-height: 100svh; padding-top: calc(var(--header-h) + 24px); }
+/* a dark-banner page keeps its own white nav treatment (service-detail.css) */
+#main > .mvv:first-child { padding-top: calc(var(--space-8) + var(--header-h)); }

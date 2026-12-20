@@ -1,0 +1,78 @@
+/* About: "Our journey" full-width winding road. assets/js/journey.js drives the van along the road on scroll,
+   reveals each pin as the van reaches it and adds a little parallax (--p = scroll progress 0..1). */
+.jr-section { overflow-x: clip; padding-block: 0; }
+/* pinned stage: the page scrolls through .jr-track while .jr-stick stays on screen and the van advances */
+.jr-track { height: 320vh; height: 320svh; position: relative; }
+.jr-stick { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-top: calc(var(--header-h) + 8px); padding-bottom: 16px; }
+.jr-stick .section-head { margin-bottom: 0; }
+@media (max-height: 820px) and (min-width: 768px) { .jr-stick .section-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .jr-scroll { margin-top: 0; } }
+.jr-scroll { margin-top: var(--space-6); overflow-x: auto; scrollbar-width: thin; }
+.jr { --p: 0; container-type: inline-size; position: relative; min-width: 900px; width: 100%; aspect-ratio: 1600 / 520; overflow: hidden; background: #f6f1fb; }
+.jr__map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jr__cloud { fill: #fff; opacity: .85; animation: jr-drift 38s linear infinite alternate; }
+.jr__cloud--1 { animation-duration: 52s; animation-direction: alternate-reverse; opacity: .7; }
+@keyframes jr-drift { from { transform: translate(var(--tx, 0), var(--ty, 0)) translateX(-60px); } to { transform: translate(var(--tx, 0), var(--ty, 0)) translateX(60px); } }
+.jr__city { fill: #e6dff0; }
+.jr__hill1 { fill: #dcebd0; }
+.jr__hill2 { fill: #c9e0b8; }
+.jr__layer { transition: transform .15s linear; }
+.jr__layer--far { transform: translateX(calc(var(--p) * -50px)); }
+.jr__layer--hills { transform: translateX(calc(var(--p) * -110px)); }
+.jr__edge { fill: none; stroke: #45454b; stroke-width: 84; stroke-linecap: round; }
+.jr__road { fill: none; stroke: #7a7a80; stroke-width: 72; stroke-linecap: round; }
+.jr__dash { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 18 20; animation: jr-dash 1.4s linear infinite; }
+@keyframes jr-dash { to { stroke-dashoffset: -38; } }
+.jr__trail { fill: none; stroke: #ef4f7d; stroke-width: 7; stroke-linecap: round; opacity: .9; }
+.jr__van { filter: drop-shadow(0 3px 4px rgb(0 0 0 / .25)); }
+.jr__pins { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.jr__pin { position: absolute; width: 0; height: 0; }
+/* teardrop marker: tip sits on the road point */
+.jr__marker { position: absolute; left: 0; bottom: 0; width: 5.6cqw; aspect-ratio: 1; transform: translate(-50%, -6%) rotate(-45deg); transform-origin: 50% 100%; border-radius: 50% 50% 50% 0; background: linear-gradient(90deg, #e83a3a 50%, #f0714f 50%); box-shadow: 0 8px 18px rgb(0 0 0 / .28); transition: transform .7s cubic-bezier(.2, 1.4, .4, 1); }
+.jr__pin--big .jr__marker { width: 7.8cqw; }
+.jr__badge { position: absolute; inset: 11%; display: grid; place-content: center; justify-items: center; border-radius: 50%; background: #fff; transform: rotate(45deg); text-align: center; line-height: 1; overflow: hidden; }
+.jr__badge b { font: 800 clamp(9px, 1.2cqw, 20px)/1 var(--font-head, inherit); color: #1f4f9e; }
+.jr__badge small { margin-top: 2px; padding: 1px 3px; font: 700 clamp(5px, .6cqw, 9px)/1.1 var(--font-body, inherit); letter-spacing: .04em; background: #c6282b; color: #fff; }
+.jr__pin--big .jr__badge b { font-size: clamp(12px, 1.75cqw, 28px); }
+.jr__pin--big .jr__badge small { font-size: clamp(6px, .8cqw, 12px); }
+.jr__badge img { width: 92%; height: auto; transform: none; }
+.jr__label { position: absolute; left: 0; transform: translateX(-50%); display: grid; justify-items: center; gap: 2px; white-space: nowrap; font-family: var(--font-head, inherit); color: #1b1b1f; text-align: center; transition: opacity .5s .15s, translate .5s .15s; }
+.jr__label strong { font-size: clamp(1.05rem, 2.05cqw, 2.1rem); line-height: 1; background: linear-gradient(90deg, #7b2559, #ef4f7d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.jr__label span { font-size: clamp(.72rem, 1cqw, 1.05rem); color: #4a4a52; }
+.jr__pin--b .jr__label { top: 3.2cqw; }
+.jr__pin--t .jr__label { bottom: 7cqw; }
+.jr__pin--big.jr__pin--b .jr__label { top: 4.1cqw; }
+.jr__pin--big.jr__pin--t .jr__label { bottom: 10cqw; }
+/* live (JS) mode: pins pop when the van reaches them; without JS everything is simply shown */
+.jr--live .jr__marker { transform: translate(-50%, -6%) rotate(-45deg) scale(0); }
+.jr--live .jr__label { opacity: 0; translate: 0 8px; }
+.jr--live .jr__pin.is-on .jr__marker { transform: translate(-50%, -6%) rotate(-45deg) scale(1); }
+.jr--live .jr__pin.is-on .jr__label { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .jr__cloud, .jr__dash { animation: none; } .jr__layer { transition: none; } }
+
+/* ---- phones: the road runs top to bottom, not pinned; the van drives down as the page scrolls ---- */
+.jr-scroll--v { display: none; }
+@media (max-width: 767px) {
+  .jr-section { padding-top: var(--space-7); padding-bottom: var(--space-6); }
+  .jr-track { height: auto; }
+  .jr-stick { position: static; min-height: 0; padding-top: 0; padding-bottom: 0; }
+  .jr-scroll--h { display: none; }
+  .jr-scroll--v { display: block; overflow: visible; margin-top: var(--space-5); }
+  .jr--v { min-width: 0; aspect-ratio: 400 / 1340; }
+  .jr--v .jr__edge { stroke-width: 66; }
+  .jr--v .jr__road { stroke-width: 56; }
+  .jr--v .jr__dash { stroke-width: 3; stroke-dasharray: 14 16; }
+  .jr--v .jr__trail { stroke-width: 5; }
+  .jr--v .jr__marker { width: 16.5cqw; }
+  .jr--v .jr__pin--big .jr__marker { width: 22.5cqw; }
+  .jr--v .jr__badge b { font-size: clamp(11px, 4.4cqw, 20px); }
+  .jr--v .jr__badge small { font-size: clamp(6px, 2cqw, 9px); }
+  .jr--v .jr__pin--big .jr__badge b { font-size: clamp(14px, 6.2cqw, 26px); }
+  .jr--v .jr__pin--big .jr__badge small { font-size: clamp(7px, 2.6cqw, 11px); }
+  .jr--v .jr__label { top: 0; bottom: auto; transform: translateY(-50%); justify-items: start; text-align: left; }
+  .jr--v .jr__label strong { font-size: clamp(1.05rem, 5.6cqw, 1.6rem); }
+  .jr--v .jr__label span { font-size: clamp(.74rem, 3.2cqw, .95rem); }
+  .jr--v .jr__pin--r .jr__label { left: 14cqw; right: auto; }
+  .jr--v .jr__pin--l .jr__label { right: 14cqw; left: auto; justify-items: end; text-align: right; }
+  .jr--v .jr__pin--big.jr__pin--r .jr__label { left: 18.5cqw; }
+  .jr--v .jr__van { filter: drop-shadow(0 3px 4px rgb(0 0 0 / .25)); }
+}

@@ -120,7 +120,32 @@ slugs.forEach((slug, n) => {
     }
   ];
 
+  // Full-screen slideshow, justified gallery and next-service block
+  // Banner: one composed image per service (scripts/build-banners.js)
+  const bannerFile = path.join(ROOT, "assets", "images", "banners", slug + ".webp");
+  const sdSlides = fs.existsSync(bannerFile)
+    ? `        <img class="sd-hero__img" src="../assets/images/banners/${slug}.webp" alt="${esc(name)} design samples by Resham Art" width="1920" height="1080" fetchpriority="high" decoding="async">`
+    : `        <img class="sd-hero__img" src="../assets/images/services/${slug}-cover.svg" alt="" width="800" height="600">`;
+  const sdFan = [0, 1, 2].map((k) => {
+    const m = imgs.length ? imgs[k % imgs.length] : null;
+    if (!m) return "";
+    const base = `../assets/images/work/${slug}/${slug}-${m.n}`;
+    const mid = m.widths.includes(800) ? 800 : m.widths[m.widths.length - 1];
+    return `        <figure class="sd-fan__card sd-fan__card--${["l", "c", "r"][k]}"><img src="${base}-${mid}.webp" srcset="${m.widths.map((w) => `${base}-${w}.webp ${w}w`).join(", ")}" sizes="30vw" alt="" width="${mid}" height="${Math.round((mid * m.h) / m.w)}" loading="lazy" decoding="async"></figure>`;
+  }).join("\n");
+  const sdGallery = imgs.map((m, i) => {
+    const base = `../assets/images/work/${slug}/${slug}-${m.n}`;
+    const mid = m.widths.includes(800) ? 800 : m.widths[m.widths.length - 1];
+    const srcset = m.widths.map((w) => `${base}-${w}.webp ${w}w`).join(", ");
+    const r = (m.w / m.h).toFixed(3);
+    return `      <a class="sd-g__item" style="--r: ${r}" href="${base}-${m.widths[m.widths.length - 1]}.webp" data-lightbox-item><img src="${base}-${mid}.webp" srcset="${srcset}" sizes="(min-width: 992px) ${Math.round(100 / Math.max(2, Math.min(4, Math.round(r * 2))))}vw, 100vw" alt="${esc(name)} design sample ${i + 1} by Resham Art" width="${mid}" height="${Math.round((mid * m.h) / m.w)}" loading="${i < 3 ? "eager" : "lazy"}" decoding="async"></a>`;
+  }).join("\n");
+  const nextS = data.services[(data.services.findIndex((x) => x.slug === slug) + 1) % data.services.length];
+  const nextM = (work[nextS.slug] || [])[0];
+  const nextImg = nextM ? `../assets/images/work/${nextS.slug}/${nextS.slug}-${nextM.n}-${nextM.widths.includes(800) ? 800 : nextM.widths[nextM.widths.length - 1]}.webp` : `../assets/images/services/${nextS.slug}-cover.svg`;
+
   const map = {
+    CATEGORY_SLUG: s.category, SD_FAN: sdFan, SD_SLIDES: sdSlides, SD_GALLERY: sdGallery, NEXT_URL: `${nextS.slug}.html`, NEXT_NAME: esc(nextS.title), NEXT_IMG: nextImg,
     QUOTE_URL: `../contact.html?service=${slug}`,
     META_TITLE: esc(c.metaTitle), META_DESC: esc(c.metaDesc), SLUG: slug, NAME: esc(name), NAME_LOWER: esc(name.toLowerCase()),
     CATEGORY: esc(catLabel[s.category]), H1: esc(h1), INTRO: esc(c.intro), WA_URL: wa,

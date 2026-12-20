@@ -1207,3 +1207,8 @@ html.anim:not(.no-gsap) [data-tiles] .tile:not(.is-in) { opacity: 0; }
 .whatsapp-float svg { width: 30px; height: 30px; margin: 0; flex: none; }
 .back-to-top { right: calc(var(--space-4) + 5px); bottom: calc(var(--space-4) + 58px + 14px); width: 48px; height: 48px; display: grid; place-items: center; }
 @media (min-width: 768px) { .whatsapp-float { right: var(--space-6); bottom: var(--space-6); } .back-to-top { right: calc(var(--space-6) + 5px); bottom: calc(var(--space-6) + 58px + 14px); } }
+.cta3__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+.cta3__arrow--wa svg { width: 56%; height: 56%; color: #25D366; }
+.cta3__orb:hover .cta3__arrow--wa { transform: scale(1.1); }
+.story2__body .eyebrow { display: block; margin-bottom: var(--space-6); }
+.story2__body h2 { margin: var(--space-6) 0 var(--space-5); }

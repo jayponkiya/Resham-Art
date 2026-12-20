@@ -109,7 +109,7 @@ ${staticItems}
         <p>Tell us about your project and get a free quote, usually within a few hours.</p>
         <div class="cta-banner__actions">
           <a class="btn btn--whatsapp btn--lg" href="https://wa.me/918238302010?text=Hi%20Resham%20Art%2C%20I%20saw%20your%20portfolio%20and%20need%20a%20quote" target="_blank" rel="noopener noreferrer">Get Free Quote on WhatsApp</a>
-          <a class="btn btn--call btn--lg" href="tel:+918238302010">Call +91 82383 02010</a>
+          <a class="btn btn--call btn--lg" href="tel:+918238302010">Call +91 82 38 30 20 10</a>
         </div>
       </div>
     </section>

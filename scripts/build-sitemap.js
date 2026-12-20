@@ -22,8 +22,10 @@ for (const dir of ["", "services"]) {
   }
 }
 
+const cats = require(path.join(ROOT, "assets", "js", "services-data.js")).categories.map((c) => `${c.id}.html`);
 const meta = (rel) => {
   if (rel === "index.html") return { loc: BASE, priority: "1.0", changefreq: "weekly" };
+  if (cats.includes(rel)) return { loc: BASE + rel, priority: "0.8", changefreq: "monthly" };
   if (rel === "services.html") return { loc: BASE + rel, priority: "0.9", changefreq: "monthly" };
   if (rel.startsWith("services/")) return { loc: BASE + rel, priority: "0.8", changefreq: "monthly" };
   if (rel === "portfolio.html") return { loc: BASE + rel, priority: "0.7", changefreq: "weekly" };

@@ -1,3 +1,4 @@
 node_modules/
 assets/images/_originals/
 _private/
+.cursor/

@@ -1,0 +1,33 @@
+/* Home: round work images flowing along an infinity loop (assets/js/infinity.js animates --t; positions are also baked
+   into the HTML so the loop shows without JS). Sizes are in cqw of the stage, big at the crossing, small at the ends. */
+.inf { padding-block: var(--space-7); background: var(--bg); overflow-x: clip; }
+.inf__wrap { display: grid; grid-template-columns: minmax(190px, 20%) 1fr; gap: var(--space-5); align-items: start; }
+.inf__intro { margin: var(--space-4) 0 0; font-size: clamp(.95rem, 1.35vw, 1.25rem); line-height: 1.45; font-weight: 300; color: var(--text); }
+.inf__intro b { font-weight: 800; }
+.inf__stage { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 2 / 1; }
+.inf__right { position: relative; min-width: 0; }
+.inf__title { position: absolute; z-index: 5; left: 29%; top: 50%; transform: translate(-50%, -50%); margin: 0; display: grid; justify-items: center; text-align: center; white-space: nowrap; font-weight: 300; text-transform: uppercase; color: var(--text); }
+.inf__title span { font-size: clamp(1.2rem, 2.3vw, 2.6rem); letter-spacing: .12em; line-height: 1.05; }
+.inf__title small { font-size: clamp(.8rem, 1.5vw, 1.7rem); letter-spacing: .02em; line-height: 1.1; }
+.inf__dots { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.inf__dot { --k: 1; position: absolute; width: calc(var(--s) * var(--k) * 1cqw); aspect-ratio: 1; margin: calc(var(--s) * var(--k) * -.5cqw) 0 0 calc(var(--s) * var(--k) * -.5cqw); border-radius: 50%; overflow: hidden; background: var(--surface-2, #eee); box-shadow: none; transition: scale .35s; }
+.inf__dot:hover { scale: 1.18; }
+.inf__dot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* tablet and phone: one column, the title on top, then the loop, then the intro text */
+@media (max-width: 991px) {
+  .inf { padding-block: var(--space-6); }
+  .inf__wrap { grid-template-columns: 1fr; gap: var(--space-4); }
+  .inf__right { display: contents; }
+  .inf__title { position: static; transform: none; order: 1; justify-self: center; }
+  .inf__title span { font-size: clamp(1.4rem, 5.5vw, 2.3rem); }
+  .inf__title small { font-size: clamp(.95rem, 3.4vw, 1.5rem); }
+  .inf__stage { order: 2; aspect-ratio: 2 / 1; }
+  .inf__dot { --k: 1.15; }
+  .inf__intro { order: 3; margin: 0; text-align: center; font-size: clamp(1rem, 2.6vw, 1.2rem); }
+}
+@media (max-width: 575px) {
+  .inf__stage { aspect-ratio: 1.75 / 1; }
+  .inf__dot { --k: 1.9; }
+  .inf__dot:nth-child(even) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .inf__dot { transition: none; } }

@@ -5,7 +5,7 @@ const root = path.resolve(__dirname, "..");
 const SINCE = 1991;
 const years = new Date().getFullYear() - SINCE;
 const ITEMS = [
-  { n: 500, label: "Projects Completed" },
+  { n: 2000, label: "Projects Completed" },
   { n: 150, label: "Happy Clients" },
   { n: years, label: "Years of Experience", since: SINCE, note: "Since " + SINCE },
   { n: 5000, label: "Designs Delivered" }

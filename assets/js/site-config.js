@@ -12,7 +12,7 @@
   var config = {
     name: "Resham Art",
     url: "https://reshamart.in",
-    phone: { display: "+91 82383 02010", tel: "+918238302010" },
+    phone: { display: "+91 82 38 30 20 10", tel: "+918238302010" },
     whatsapp: {
       number: "918238302010",
       url: "https://wa.me/918238302010",
@@ -20,8 +20,8 @@
     },
     email: "reshamart2002@gmail.com",
     address: {
-      full: "Resham Art, Muktiram Complex, Opp. Uday Multispeciality Hospital, Rashtriya Shala Main Road, Rajkot - 360002, Gujarat, India",
-      lines: ["Resham Art, Muktiram Complex,", "Opp. Uday Multispeciality Hospital,", "Rashtriya Shala Main Road,", "Rajkot - 360002, Gujarat, India"],
+      full: "Muktiram Complex, Opp. Uday Multispeciality Hospital, Rashtriya Shala Main Road, Rajkot - 360002, Gujarat, India",
+      lines: ["Muktiram Complex,", "Opp. Uday Multispeciality Hospital,", "Rashtriya Shala Main Road,", "Rajkot - 360002, Gujarat, India"],
       street: "Muktiram Complex, Opp. Uday Multispeciality Hospital, Rashtriya Shala Main Road",
       locality: "Rajkot",
       region: "Gujarat",
@@ -32,7 +32,7 @@
       facebook: "https://www.facebook.com/share/1K9rvCHH9P/",
       instagram: "https://www.instagram.com/reshamart"
     },
-    hours: "Mon-Sat 10:00 AM - 7:00 PM", // placeholder, confirm with the client
+    hours: "Mon-Sat 9:30 AM - 8:30 PM", // placeholder, confirm with the client
     maps: {
       embed: "https://www.google.com/maps?q=Muktiram+Complex+Rashtriya+Shala+Main+Road+Rajkot&output=embed",
       directions: "https://www.google.com/maps/dir/?api=1&destination=Muktiram+Complex+Rashtriya+Shala+Main+Road+Rajkot+360002"

@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "description": "Resham Art static site",
   "scripts": {
-    "sync": "node scripts/sync-layout.js",
+    "sync": "node scripts/build-categories.js && node scripts/sync-layout.js",
     "sitemap": "node scripts/build-sitemap.js",
     "seo:check": "node scripts/check-seo.js",
     "favicons": "node scripts/make-favicons.js",
-    "build": "node scripts/build-work-images.js && node scripts/build-services.js && node scripts/build-portfolio.js && node scripts/sync-layout.js && node scripts/build-sitemap.js && node scripts/check-seo.js",
+    "build": "node scripts/build-work-images.js && node scripts/build-services.js && node scripts/sync-layout.js && node scripts/build-sitemap.js && node scripts/check-seo.js",
     "images:work": "node scripts/build-work-images.js"
   },
   "keywords": [],

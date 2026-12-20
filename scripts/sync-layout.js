@@ -20,23 +20,18 @@ const arrow = '<svg class="mega__arrow" viewBox="0 0 24 24" fill="none" stroke="
 const megaCats = svc.categories.map((c, i) => {
   const list = svc.services.filter((s) => s.category === c.id);
   const cards = list.map((s) => `<li><a class="mega__svc" href="{{root}}services/${s.slug}.html"><span class="mega__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.icon}</svg></span><span class="mega__svctext"><strong>${s.title}</strong><small>${s.desc}</small></span></a></li>`).join("");
-  return `<div class="mega__cat"><a class="mega__tab" href="{{root}}services.html#${c.id}"><span class="mega__tabnum">0${i + 1}</span><span class="mega__tabtxt"><strong>${c.label}</strong><small>${list.length} service${list.length === 1 ? "" : "s"}</small></span>${arrow}</a><div class="mega__panel"><p class="mega__panelhead">${c.label}</p><ul class="mega__svcs">${cards}</ul></div></div>`;
+  return `<div class="mega__cat"><a class="mega__tab" href="{{root}}${c.id}.html"><span class="mega__tabnum">0${i + 1}</span><span class="mega__tabtxt"><strong>${c.label}</strong><small>${list.length} service${list.length === 1 ? "" : "s"}</small></span>${arrow}</a></div>`;
 }).join("\n                ");
 const MEGA = `<div class="mega" id="mega-services">
             <div class="mega__inner">
               <div class="mega__cats">
                 ${megaCats}
               </div>
-              <div class="mega__foot">
-                <p><strong>${svc.services.length} design and print services</strong> under one roof. Not sure what you need? Just ask.</p>
-                <a class="btn btn--primary btn--sm" href="{{root}}services.html">View All ${svc.services.length} Services</a>
-              </div>
             </div>
           </div>`;
 const MOBILE = `<ul class="mobile-nav__sub-list">
               <li><a class="mobile-nav__sub-link" href="{{root}}services.html">All ${svc.services.length} services</a></li>
-              ${svc.categories.map((c) => `<li><a class="mobile-nav__cat" href="{{root}}services.html#${c.id}">${c.label}</a></li>\n              ` +
-    svc.services.filter((s) => s.category === c.id).map((s) => `<li><a class="mobile-nav__sub-link" href="{{root}}services/${s.slug}.html">${s.title}</a></li>`).join("\n              ")).join("\n              ")}
+              ${svc.categories.map((c) => `<li><a class="mobile-nav__sub-link" href="{{root}}${c.id}.html">${c.label}</a></li>`).join("\n              ")}
             </ul>`;
 const header = fs.readFileSync(path.join(ROOT, "partials", "header.html"), "utf8").trim()
   .replace("{{MEGA_MENU}}", () => MEGA).replace("{{MOBILE_SERVICES}}", () => MOBILE);
@@ -60,7 +55,7 @@ function listPages() {
 
 function markCurrent(html, pageRel) {
   const pageDir = path.posix.dirname(pageRel);
-  const inServices = pageRel.startsWith("services/");
+  const inServices = pageRel.startsWith("services/") || svc.categories.some((c) => pageRel === `${c.id}.html`);
   return html.replace(/<a\b([^>]*?)\shref="([^"]*)"([^>]*)>/g, (m, before, href, after) => {
     if (/^(https?:|mailto:|tel:|#)/.test(href)) return m;
     let target = path.posix.normalize(path.posix.join(pageDir, href));
