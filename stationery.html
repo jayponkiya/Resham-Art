@@ -226,86 +226,100 @@
   <main id="main">
 
     <!-- Page hero -->
-    <section class="page-hero page-hero--about page-hero--md" aria-labelledby="page-title">
-      <div class="container about-hero3">
-        <div class="about-hero3__text">
+    <section class="sh" aria-labelledby="page-title">
+      <div class="sh__bg" aria-hidden="true">
+        <i class="sh__blob sh__blob--a"></i><i class="sh__blob sh__blob--b"></i><i class="sh__blob sh__blob--c"></i>
+        <span class="sh__word"><span>STATIONERY</span><span>STATIONERY</span></span>
+      </div>
+      <div class="container sh__wrap">
+        <div class="sh__text">
           <nav aria-label="Breadcrumb">
-          <ol class="breadcrumb">
-          <li><a href="./index.html">Home</a></li>
-          <li><a href="./services.html">Services</a></li>
-          <li aria-current="page">Stationery</li>
-          </ol>
+            <ol class="breadcrumb">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./services.html">Services</a></li>
+              <li aria-current="page">Stationery</li>
+            </ol>
           </nav>
-          
           <h1 id="page-title" data-animate="fade-up">Stationery <span class="hl text-outline-primary">Services</span></h1>
-          <p class="page-hero__text" data-animate="fade-up" data-delay="0.1">Business cards, letterheads, envelopes and files that make every document look official. Visit our studio on Rashtriya Shala Main Road, Rajkot, or message us for a free quote.</p>
-        </div>
-        <div class="about-hero3__arches about-hero3__arches--n3">
-          <span class="about-hero3__blob" aria-hidden="true"></span>
-          <figure class="arch arch--1" data-animate="fade-up" data-delay="0.10"><img src="assets/images/work/business-card/business-card-1-800.webp" srcset="assets/images/work/business-card/business-card-1-480.webp 480w, assets/images/work/business-card/business-card-1-800.webp 800w" sizes="(max-width: 767px) 30vw, 230px" alt="Business Card design by Resham Art" width="800" height="533" loading="eager"><figcaption>Business Card</figcaption></figure>
-          <figure class="arch arch--2" data-animate="fade-up" data-delay="0.25"><img src="assets/images/work/letter-head/letter-head-1-800.webp" srcset="assets/images/work/letter-head/letter-head-1-480.webp 480w, assets/images/work/letter-head/letter-head-1-800.webp 800w" sizes="(max-width: 767px) 30vw, 230px" alt="Letter Head design by Resham Art" width="800" height="1067" loading="eager"><figcaption>Letter Head</figcaption></figure>
-          <figure class="arch arch--3" data-animate="fade-up" data-delay="0.40"><img src="assets/images/work/envelope/envelope-1-800.webp" srcset="assets/images/work/envelope/envelope-1-480.webp 480w, assets/images/work/envelope/envelope-1-800.webp 800w" sizes="(max-width: 767px) 30vw, 230px" alt="Envelope design by Resham Art" width="800" height="533" loading="eager"><figcaption>Envelope</figcaption></figure>
-          <div class="about-hero3__badge" aria-hidden="true"><b>7</b><span>Services</span></div>
+          <p class="sh__lead" data-animate="fade-up" data-delay="0.1">Business cards, letterheads, envelopes and files that make every document look official. Visit our studio on Rashtriya Shala Main Road, Rajkot, or message us for a free quote.</p>
+          <div class="sh__cta" data-animate="fade-up" data-delay="0.2">
+            <a class="btn btn--primary btn--lg" href="https://wa.me/918238302010?text=Hi%20Resham%20Art%2C%20I%20need%20a%20quote" target="_blank" rel="noopener noreferrer">Get a Free Quote</a>
+            <a class="sh__down" href="#sh-list"><span>See the list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          </div>
         </div>
       </div>
     </section>
 
 
 <!-- CATEGORIES:START -->
-    <section class="services-section" aria-labelledby="cat-services-title">
+    <section class="services-section" id="sh-list" aria-labelledby="cat-services-title">
       <div class="container">
         <h2 class="visually-hidden" id="cat-services-title">Stationery services</h2>
-        <div class="tile-grid" data-tiles>
-          <a class="tile" href="services/business-card.html">
-            <span class="tile__no" aria-hidden="true">01</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="10" x2="12" y2="10"/><line x1="6" y1="14" x2="10" y2="14"/></svg></span>
-            <h3 class="tile__title">Business Card</h3>
-            <p class="tile__desc">Premium cards in matt, gloss, spot UV and textured finishes.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="tile" href="services/letter-head.html">
-            <span class="tile__no" aria-hidden="true">02</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
-            <h3 class="tile__title">Letter Head</h3>
-            <p class="tile__desc">Branded letterheads that make every letter and invoice look official.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="tile" href="services/envelope.html">
-            <span class="tile__no" aria-hidden="true">03</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-            <h3 class="tile__title">Envelope</h3>
-            <p class="tile__desc">Custom envelopes in standard and special sizes, matched to your letterhead.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="tile" href="services/stationary-combo.html">
-            <span class="tile__no" aria-hidden="true">04</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-            <h3 class="tile__title">Stationary Combo</h3>
-            <p class="tile__desc">Business card, letterhead and envelope designed together as one set.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="tile" href="services/doctors-file.html">
-            <span class="tile__no" aria-hidden="true">05</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg></span>
-            <h3 class="tile__title">Doctors File</h3>
-            <p class="tile__desc">Patient files and folders for clinics and hospitals, in durable stock.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="tile" href="services/certificate.html">
-            <span class="tile__no" aria-hidden="true">06</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span>
-            <h3 class="tile__title">Certificate</h3>
-            <p class="tile__desc">Elegant certificates for awards, courses and achievements, with fine borders.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="tile" href="services/gift-voucher.html">
-            <span class="tile__no" aria-hidden="true">07</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
-            <h3 class="tile__title">Gift Voucher</h3>
-            <p class="tile__desc">Attractive gift vouchers and coupons that bring customers back.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-        </div>
+        <div class="cats" data-animate="stagger-children" data-stagger="0.08">
+            <a class="cat cat--svc" href="services/business-card.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="10" x2="12" y2="10"/><line x1="6" y1="14" x2="10" y2="14"/></svg></span>
+                <span class="cat__no" aria-hidden="true">01</span>
+              </span>
+              <h3 class="cat__title">Business Card</h3>
+              <p class="cat__desc">Premium cards in matt, gloss, spot UV and textured finishes.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="cat cat--svc" href="services/letter-head.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+                <span class="cat__no" aria-hidden="true">02</span>
+              </span>
+              <h3 class="cat__title">Letter Head</h3>
+              <p class="cat__desc">Branded letterheads that make every letter and invoice look official.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="cat cat--svc" href="services/envelope.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                <span class="cat__no" aria-hidden="true">03</span>
+              </span>
+              <h3 class="cat__title">Envelope</h3>
+              <p class="cat__desc">Custom envelopes in standard and special sizes, matched to your letterhead.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="cat cat--svc" href="services/stationary-combo.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+                <span class="cat__no" aria-hidden="true">04</span>
+              </span>
+              <h3 class="cat__title">Stationary Combo</h3>
+              <p class="cat__desc">Business card, letterhead and envelope designed together as one set.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="cat cat--svc" href="services/doctors-file.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg></span>
+                <span class="cat__no" aria-hidden="true">05</span>
+              </span>
+              <h3 class="cat__title">Doctors File</h3>
+              <p class="cat__desc">Patient files and folders for clinics and hospitals, in durable stock.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="cat cat--svc" href="services/certificate.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span>
+                <span class="cat__no" aria-hidden="true">06</span>
+              </span>
+              <h3 class="cat__title">Certificate</h3>
+              <p class="cat__desc">Elegant certificates for awards, courses and achievements, with fine borders.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="cat cat--svc" href="services/gift-voucher.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+                <span class="cat__no" aria-hidden="true">07</span>
+              </span>
+              <h3 class="cat__title">Gift Voucher</h3>
+              <p class="cat__desc">Attractive gift vouchers and coupons that bring customers back.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </div>
       </div>
     </section>
 <!-- CATEGORIES:END -->

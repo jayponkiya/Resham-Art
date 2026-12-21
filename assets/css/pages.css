@@ -1248,3 +1248,7 @@ html.anim:not(.no-gsap) [data-tiles] .tile:not(.is-in) { opacity: 0; }
 }
 .cat:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .cat, .cat::before, .cat__ico, .cat__go svg { transition: none; } }
+/* service cards on a category page: same card, fewer parts, so they can sit in a tighter grid */
+.cat--svc { gap: 12px; }
+.cat--svc .cat__desc { flex: 1; }
+.cats:has(> .cat:only-child) { grid-template-columns: minmax(0, 420px); justify-content: center; }

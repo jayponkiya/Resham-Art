@@ -190,44 +190,46 @@
   <main id="main">
 
     <!-- Page hero -->
-    <section class="page-hero page-hero--about page-hero--md" aria-labelledby="page-title">
-      <div class="container about-hero3">
-        <div class="about-hero3__text">
+    <section class="sh" aria-labelledby="page-title">
+      <div class="sh__bg" aria-hidden="true">
+        <i class="sh__blob sh__blob--a"></i><i class="sh__blob sh__blob--b"></i><i class="sh__blob sh__blob--c"></i>
+        <span class="sh__word"><span>DIGITAL</span><span>DIGITAL</span></span>
+      </div>
+      <div class="container sh__wrap">
+        <div class="sh__text">
           <nav aria-label="Breadcrumb">
-          <ol class="breadcrumb">
-          <li><a href="./index.html">Home</a></li>
-          <li><a href="./services.html">Services</a></li>
-          <li aria-current="page">Digital</li>
-          </ol>
+            <ol class="breadcrumb">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./services.html">Services</a></li>
+              <li aria-current="page">Digital</li>
+            </ol>
           </nav>
-          
           <h1 id="page-title" data-animate="fade-up">Digital <span class="hl text-outline-primary">Services</span></h1>
-          <p class="page-hero__text" data-animate="fade-up" data-delay="0.1">Social media designs that keep your brand fresh and consistent online. Visit our studio on Rashtriya Shala Main Road, Rajkot, or message us for a free quote.</p>
-        </div>
-        <div class="about-hero3__arches about-hero3__arches--n3">
-          <span class="about-hero3__blob" aria-hidden="true"></span>
-          <figure class="arch arch--1" data-animate="fade-up" data-delay="0.10"><img src="assets/images/work/social-media-post/social-media-post-1-800.webp" srcset="assets/images/work/social-media-post/social-media-post-1-480.webp 480w, assets/images/work/social-media-post/social-media-post-1-800.webp 800w" sizes="(max-width: 767px) 30vw, 230px" alt="Social Media Post design by Resham Art" width="800" height="800" loading="eager"><figcaption>Social Media Post</figcaption></figure>
-          <figure class="arch arch--2" data-animate="fade-up" data-delay="0.25"><img src="assets/images/work/social-media-post/social-media-post-2-800.webp" srcset="assets/images/work/social-media-post/social-media-post-2-480.webp 480w, assets/images/work/social-media-post/social-media-post-2-800.webp 800w" sizes="(max-width: 767px) 30vw, 230px" alt="Social Media Post design by Resham Art" width="800" height="800" loading="eager"><figcaption>Social Media Post</figcaption></figure>
-          <figure class="arch arch--3" data-animate="fade-up" data-delay="0.40"><img src="assets/images/work/social-media-post/social-media-post-3-800.webp" srcset="assets/images/work/social-media-post/social-media-post-3-480.webp 480w, assets/images/work/social-media-post/social-media-post-3-800.webp 800w" sizes="(max-width: 767px) 30vw, 230px" alt="Social Media Post design by Resham Art" width="800" height="800" loading="eager"><figcaption>Social Media Post</figcaption></figure>
-          <div class="about-hero3__badge" aria-hidden="true"><b>1</b><span>Service</span></div>
+          <p class="sh__lead" data-animate="fade-up" data-delay="0.1">Social media designs that keep your brand fresh and consistent online. Visit our studio on Rashtriya Shala Main Road, Rajkot, or message us for a free quote.</p>
+          <div class="sh__cta" data-animate="fade-up" data-delay="0.2">
+            <a class="btn btn--primary btn--lg" href="https://wa.me/918238302010?text=Hi%20Resham%20Art%2C%20I%20need%20a%20quote" target="_blank" rel="noopener noreferrer">Get a Free Quote</a>
+            <a class="sh__down" href="#sh-list"><span>See the list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          </div>
         </div>
       </div>
     </section>
 
 
 <!-- CATEGORIES:START -->
-    <section class="services-section" aria-labelledby="cat-services-title">
+    <section class="services-section" id="sh-list" aria-labelledby="cat-services-title">
       <div class="container">
         <h2 class="visually-hidden" id="cat-services-title">Digital services</h2>
-        <div class="tile-grid" data-tiles>
-          <a class="tile" href="services/social-media-post.html">
-            <span class="tile__no" aria-hidden="true">01</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
-            <h3 class="tile__title">Social Media Post</h3>
-            <p class="tile__desc">Scroll-stopping posts, stories and campaign kits for every platform.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-        </div>
+        <div class="cats" data-animate="stagger-children" data-stagger="0.08">
+            <a class="cat cat--svc" href="services/social-media-post.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
+                <span class="cat__no" aria-hidden="true">01</span>
+              </span>
+              <h3 class="cat__title">Social Media Post</h3>
+              <p class="cat__desc">Scroll-stopping posts, stories and campaign kits for every platform.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </div>
       </div>
     </section>
 <!-- CATEGORIES:END -->

@@ -11,38 +11,61 @@ const ROOT = path.resolve(__dirname, "..");
 const data = require(path.join(ROOT, "assets", "js", "services-data.js"));
 const work = require(path.join(ROOT, "assets", "images", "work", "manifest.json"));
 const { tile } = require("./tile-html");
+const { catCards, svcCards, INTRO } = require("./cat-cards");
 const BASE = "https://reshamart.in/";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const INTRO = {
-  branding: "Logos, identity cards and badges that give your business a face people remember.",
-  stationery: "Business cards, letterheads, envelopes and files that make every document look official.",
-  "print-marketing": "Flyers, brochures, calendars, menus and stickers that bring customers to your door.",
-  packaging: "Boxes, pouches, labels and bags designed to stand out on the shelf and print crisp.",
-  digital: "Social media designs that keep your brand fresh and consistent online.",
-  "outdoor-events": "Flex boards, stalls, signage and danglers that get your brand noticed outdoors and at events."
-};
+
+
+// ---- page hero shared by services.html and every category page -------------------------------------------
+const WA = "https://wa.me/918238302010?text=Hi%20Resham%20Art%2C%20I%20need%20a%20quote";
+function heroHtml({ crumbs, titleHtml, text, word }) {
+  return `<section class="sh" aria-labelledby="page-title">
+      <div class="sh__bg" aria-hidden="true">
+        <i class="sh__blob sh__blob--a"></i><i class="sh__blob sh__blob--b"></i><i class="sh__blob sh__blob--c"></i>
+        <span class="sh__word"><span>${esc(word)}</span><span>${esc(word)}</span></span>
+      </div>
+      <div class="container sh__wrap">
+        <div class="sh__text">
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+              ${crumbs}
+            </ol>
+          </nav>
+          <h1 id="page-title" data-animate="fade-up">${titleHtml}</h1>
+          <p class="sh__lead" data-animate="fade-up" data-delay="0.1">${text}</p>
+          <div class="sh__cta" data-animate="fade-up" data-delay="0.2">
+            <a class="btn btn--primary btn--lg" href="${WA}" target="_blank" rel="noopener noreferrer">Get a Free Quote</a>
+            <a class="sh__down" href="#sh-list"><span>See the list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+}
+const heroRe = /<section class="(?:sh|page-hero)[^"]*" aria-labelledby="page-title">[\s\S]*?<\/section>/;
 
 const main = fs.readFileSync(path.join(ROOT, "services.html"), "utf8");
 const marker = /<!-- CATEGORIES:START -->[\s\S]*?<!-- CATEGORIES:END -->/;
 const section = (label, id, inner) => `<!-- CATEGORIES:START -->
-    <section class="services-section" aria-labelledby="${id}">
+    <section class="services-section" id="sh-list" aria-labelledby="${id}">
       <div class="container">
         <h2 class="visually-hidden" id="${id}">${esc(label)}</h2>
-        <div class="tile-grid" data-tiles>
-          ${inner}
-        </div>
+        ${inner}
       </div>
     </section>
 <!-- CATEGORIES:END -->`;
 
-// 1) services.html: the six main categories
-const catTiles = data.categories.map((c, i) => {
-  const list = data.services.filter((s) => s.category === c.id);
-  const desc = `${INTRO[c.id]} ${list.length} ${list.length === 1 ? "service" : "services"}.`;
-  return tile({ icon: list[0].icon, title: c.label, desc }, i + 1, `${c.id}.html`);
-}).join("\n          ");
-const mainOut = main.replace(marker, () => section("Service categories", "cats-title", catTiles));
+// 1) services.html: the six main categories as cards
+const catTiles = `<div class="cats" data-animate="stagger-children" data-stagger="0.1">
+${catCards(data, "          ")}
+        </div>`;
+const servicesHero = heroHtml({
+  crumbs: '<li><a href="./index.html">Home</a></li>\n              <li aria-current="page">Services</li>',
+  titleHtml: 'Our <span class="hl text-outline-primary">Services</span>',
+  text: "From a first logo to finished packaging, we design and print everything your brand needs. Pick a category below to see every service in it. Visit our studio on Rashtriya Shala Main Road, Rajkot, or message us for a free quote.",
+  word: "SERVICES"
+});
+const mainOut = main.replace(heroRe, () => servicesHero).replace(marker, () => section("Service categories", "cats-title", catTiles));
 if (mainOut !== main) fs.writeFileSync(path.join(ROOT, "services.html"), mainOut);
 const base = mainOut;
 
@@ -73,23 +96,17 @@ for (const c of data.categories) {
       itemListElement: list.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.title, url: `${BASE}services/${s.slug}.html` })) }
   ];
   h = h.replace(/(<script type="application\/ld\+json">)[\s\S]*?(<\/script>)/, (m, a, z) => `${a}\n${JSON.stringify(ld, null, 2)}\n  ${z}`);
-  // hero text
-  h = h.replace(/<li aria-current="page">Services<\/li>/, () => `<li><a href="./services.html">Services</a></li>\n          <li aria-current="page">${esc(c.label)}</li>`)
-    .replace(/<h1 id="page-title"([^>]*)>[\s\S]*?<\/h1>/, (m, a) => `<h1 id="page-title"${a}>${esc(c.label)} <span class="hl text-outline-primary">Services</span></h1>`)
-    .replace(/(<p class="page-hero__text"[^>]*>)[\s\S]*?(<\/p>)/, (m, a, z) => `${a}${esc(INTRO[c.id])} Visit our studio on Rashtriya Shala Main Road, Rajkot, or message us for a free quote.${z}`)
-    .replace(/<b>29<\/b><span>Services<\/span>/, () => `<b>${n}</b><span>${n === 1 ? "Service" : "Services"}</span>`);
-  // hero pictures: this category's own work
-  const pics = [];
-  for (let round = 1; pics.length < 3 && round <= 3; round++) for (const s of list) { const m = (work[s.slug] || [])[round - 1]; if (m && pics.length < 3) pics.push({ s, m }); }
-  let k = 0;
-  h = h.replace(/<figure class="arch arch--(\d)"([^>]*)>[\s\S]*?<\/figure>/g, (all, num, attrs) => {
-    const p = pics[k++]; if (!p) return all;
-    const b = `assets/images/work/${p.s.slug}/${p.s.slug}-${p.m.n}`;
-    return `<figure class="arch arch--${num}"${attrs}><img src="${b}-800.webp" srcset="${b}-480.webp 480w, ${b}-800.webp 800w" sizes="(max-width: 767px) 30vw, 230px" alt="${esc(p.s.title)} design by Resham Art" width="${p.m.w > 800 ? 800 : p.m.w}" height="${Math.round((p.m.h / p.m.w) * (p.m.w > 800 ? 800 : p.m.w))}" loading="eager"><figcaption>${esc(p.s.title)}</figcaption></figure>`;
+  // hero
+  const hero = heroHtml({
+    crumbs: `<li><a href="./index.html">Home</a></li>\n              <li><a href="./services.html">Services</a></li>\n              <li aria-current="page">${esc(c.label)}</li>`,
+    titleHtml: `${esc(c.label)} <span class="hl text-outline-primary">Services</span>`,
+    text: `${esc(INTRO[c.id])} Visit our studio on Rashtriya Shala Main Road, Rajkot, or message us for a free quote.`,
+    word: (c.id === "outdoor-events" ? "Outdoor and Events" : c.label).toUpperCase(),
   });
+  h = h.replace(heroRe, () => hero);
   // no featured slider here; list this category's services
   h = h.replace(/\s*<!-- Featured work by service -->[\s\S]*?(?=\s*<!-- CATEGORIES:START -->)/, "\n");
-  const tiles = list.map((s, i) => tile(s, i + 1, `services/${s.slug}.html`)).join("\n          ");
+  const tiles = svcCards(list, "          ");
   h = h.replace(marker, () => section(`${c.label} services`, "cat-services-title", tiles));
   fs.writeFileSync(path.join(ROOT, `${c.id}.html`), h);
   console.log(`${c.id}.html: ${n} services`);

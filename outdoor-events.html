@@ -208,65 +208,73 @@
   <main id="main">
 
     <!-- Page hero -->
-    <section class="page-hero page-hero--about page-hero--md" aria-labelledby="page-title">
-      <div class="container about-hero3">
-        <div class="about-hero3__text">
+    <section class="sh" aria-labelledby="page-title">
+      <div class="sh__bg" aria-hidden="true">
+        <i class="sh__blob sh__blob--a"></i><i class="sh__blob sh__blob--b"></i><i class="sh__blob sh__blob--c"></i>
+        <span class="sh__word"><span>OUTDOOR AND EVENTS</span><span>OUTDOOR AND EVENTS</span></span>
+      </div>
+      <div class="container sh__wrap">
+        <div class="sh__text">
           <nav aria-label="Breadcrumb">
-          <ol class="breadcrumb">
-          <li><a href="./index.html">Home</a></li>
-          <li><a href="./services.html">Services</a></li>
-          <li aria-current="page">Outdoor and Events</li>
-          </ol>
+            <ol class="breadcrumb">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./services.html">Services</a></li>
+              <li aria-current="page">Outdoor and Events</li>
+            </ol>
           </nav>
-          
           <h1 id="page-title" data-animate="fade-up">Outdoor and Events <span class="hl text-outline-primary">Services</span></h1>
-          <p class="page-hero__text" data-animate="fade-up" data-delay="0.1">Flex boards, stalls, signage and danglers that get your brand noticed outdoors and at events. Visit our studio on Rashtriya Shala Main Road, Rajkot, or message us for a free quote.</p>
-        </div>
-        <div class="about-hero3__arches about-hero3__arches--n3">
-          <span class="about-hero3__blob" aria-hidden="true"></span>
-          <figure class="arch arch--1" data-animate="fade-up" data-delay="0.10"><img src="assets/images/work/stall-design/stall-design-1-800.webp" srcset="assets/images/work/stall-design/stall-design-1-480.webp 480w, assets/images/work/stall-design/stall-design-1-800.webp 800w" sizes="(max-width: 767px) 30vw, 230px" alt="Stall Design design by Resham Art" width="800" height="533" loading="eager"><figcaption>Stall Design</figcaption></figure>
-          <figure class="arch arch--2" data-animate="fade-up" data-delay="0.25"><img src="assets/images/work/flex-design/flex-design-1-800.webp" srcset="assets/images/work/flex-design/flex-design-1-480.webp 480w, assets/images/work/flex-design/flex-design-1-800.webp 800w" sizes="(max-width: 767px) 30vw, 230px" alt="Flex Design design by Resham Art" width="800" height="533" loading="eager"><figcaption>Flex Design</figcaption></figure>
-          <figure class="arch arch--3" data-animate="fade-up" data-delay="0.40"><img src="assets/images/work/out-door-branding/out-door-branding-1-800.webp" srcset="assets/images/work/out-door-branding/out-door-branding-1-480.webp 480w, assets/images/work/out-door-branding/out-door-branding-1-800.webp 800w" sizes="(max-width: 767px) 30vw, 230px" alt="Out Door Branding design by Resham Art" width="800" height="450" loading="eager"><figcaption>Out Door Branding</figcaption></figure>
-          <div class="about-hero3__badge" aria-hidden="true"><b>4</b><span>Services</span></div>
+          <p class="sh__lead" data-animate="fade-up" data-delay="0.1">Flex boards, stalls, signage and danglers that get your brand noticed outdoors and at events. Visit our studio on Rashtriya Shala Main Road, Rajkot, or message us for a free quote.</p>
+          <div class="sh__cta" data-animate="fade-up" data-delay="0.2">
+            <a class="btn btn--primary btn--lg" href="https://wa.me/918238302010?text=Hi%20Resham%20Art%2C%20I%20need%20a%20quote" target="_blank" rel="noopener noreferrer">Get a Free Quote</a>
+            <a class="sh__down" href="#sh-list"><span>See the list</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          </div>
         </div>
       </div>
     </section>
 
 
 <!-- CATEGORIES:START -->
-    <section class="services-section" aria-labelledby="cat-services-title">
+    <section class="services-section" id="sh-list" aria-labelledby="cat-services-title">
       <div class="container">
         <h2 class="visually-hidden" id="cat-services-title">Outdoor and Events services</h2>
-        <div class="tile-grid" data-tiles>
-          <a class="tile" href="services/stall-design.html">
-            <span class="tile__no" aria-hidden="true">01</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg></span>
-            <h3 class="tile__title">Stall Design</h3>
-            <p class="tile__desc">Exhibition stall designs that draw crowds and show off your products.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="tile" href="services/flex-design.html">
-            <span class="tile__no" aria-hidden="true">02</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="1"/><line x1="6" y1="16" x2="6" y2="21"/><line x1="18" y1="16" x2="18" y2="21"/></svg></span>
-            <h3 class="tile__title">Flex Design</h3>
-            <p class="tile__desc">Large flex banners and standees with bold artwork and sharp print.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="tile" href="services/out-door-branding.html">
-            <span class="tile__no" aria-hidden="true">03</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
-            <h3 class="tile__title">Out Door Branding</h3>
-            <p class="tile__desc">Hoardings, signboards and vehicle branding that get noticed from afar.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="tile" href="services/dangler.html">
-            <span class="tile__no" aria-hidden="true">04</span>
-            <span class="tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="8" r="2"/><line x1="9" y1="14" x2="15" y2="14"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
-            <h3 class="tile__title">Dangler</h3>
-            <p class="tile__desc">In-store danglers and door hangers that promote offers at the point of sale.</p>
-            <span class="tile__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-        </div>
+        <div class="cats" data-animate="stagger-children" data-stagger="0.08">
+            <a class="cat cat--svc" href="services/stall-design.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/></svg></span>
+                <span class="cat__no" aria-hidden="true">01</span>
+              </span>
+              <h3 class="cat__title">Stall Design</h3>
+              <p class="cat__desc">Exhibition stall designs that draw crowds and show off your products.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="cat cat--svc" href="services/flex-design.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="12" rx="1"/><line x1="6" y1="16" x2="6" y2="21"/><line x1="18" y1="16" x2="18" y2="21"/></svg></span>
+                <span class="cat__no" aria-hidden="true">02</span>
+              </span>
+              <h3 class="cat__title">Flex Design</h3>
+              <p class="cat__desc">Large flex banners and standees with bold artwork and sharp print.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="cat cat--svc" href="services/out-door-branding.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+                <span class="cat__no" aria-hidden="true">03</span>
+              </span>
+              <h3 class="cat__title">Out Door Branding</h3>
+              <p class="cat__desc">Hoardings, signboards and vehicle branding that get noticed from afar.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <a class="cat cat--svc" href="services/dangler.html">
+              <span class="cat__top">
+                <span class="cat__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="8" r="2"/><line x1="9" y1="14" x2="15" y2="14"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
+                <span class="cat__no" aria-hidden="true">04</span>
+              </span>
+              <h3 class="cat__title">Dangler</h3>
+              <p class="cat__desc">In-store danglers and door hangers that promote offers at the point of sale.</p>
+              <span class="cat__go">View service <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </div>
       </div>
     </section>
 <!-- CATEGORIES:END -->
