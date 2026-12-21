@@ -32,7 +32,7 @@ const SETS = {
 };
 // logos slider logos are svg (no srcset): fine
 
-const FILES = { "services.html": ["services-featured"], "clients.html": ["clients-logos", "clients-work"] };
+const FILES = { "services.html": ["services-featured"], "clients.html": ["clients-work"] };
 for (const [file, names] of Object.entries(FILES)) {
   const fp = path.join(root, file);
   let s = fs.readFileSync(fp, "utf8");

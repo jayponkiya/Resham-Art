@@ -1252,3 +1252,62 @@ html.anim:not(.no-gsap) [data-tiles] .tile:not(.is-in) { opacity: 0; }
 .cat--svc { gap: 12px; }
 .cat--svc .cat__desc { flex: 1; }
 .cats:has(> .cat:only-child) { grid-template-columns: minmax(0, 420px); justify-content: center; }
+
+/* Clients page: brand logos as white cards, testimonials as the same clean cards */
+.logos { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; max-width: 1180px; margin-inline: auto; }
+@media (min-width: 576px) { .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 1200px) { .logos { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.logo-card { position: relative; display: grid; justify-items: center; padding: 14px 10px; overflow: hidden; isolation: isolate; border-radius: 22px; text-align: center;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: 0 1px 2px rgb(var(--ink-rgb) / .04), 0 10px 24px rgb(var(--ink-rgb) / .05);
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s, border-color .4s; }
+.logo-card::before { content: ""; position: absolute; z-index: -1; right: -50px; top: -50px; width: 130px; height: 130px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(200 39 79 / .12), rgb(107 45 123 / .07) 60%, transparent 72%); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.logo-card__img { display: block; width: 100%; height: 112px; background-repeat: no-repeat; background-position: center; background-size: 128% auto; pointer-events: none; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.logo-card__name { width: 100%; padding-top: 12px; border-top: 1px solid var(--border); font-size: .82rem; font-weight: 700; letter-spacing: .02em; color: var(--plum); }
+@media (hover: hover) {
+  .logo-card:hover { transform: translateY(-6px); border-color: rgb(200 39 79 / .45); box-shadow: 0 2px 4px rgb(var(--ink-rgb) / .05), 0 22px 44px rgb(200 39 79 / .14); }
+  .logo-card:hover::before { transform: scale(1.7); }
+  .logo-card:hover .logo-card__img { transform: scale(1.08); }
+}
+.clients-page .notes { gap: 22px; align-items: stretch; padding-top: var(--space-5); max-width: 1180px; margin-inline: auto; }
+.clients-page .note, .clients-page .note--1, .clients-page .note--2, .clients-page .note--3 { transform: none; padding: 28px 26px 24px; gap: 16px; overflow: hidden; isolation: isolate; border-radius: 26px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: 0 1px 2px rgb(var(--ink-rgb) / .04), 0 12px 28px rgb(var(--ink-rgb) / .06);
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s, border-color .4s; }
+.clients-page .note::before { content: ""; position: absolute; z-index: -1; left: auto; right: -70px; top: -70px; width: 190px; height: 190px; border: 0; border-radius: 50%; transform: none;
+  background: radial-gradient(closest-side, rgb(200 39 79 / .14), rgb(107 45 123 / .08) 60%, transparent 72%); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.clients-page .note::after { right: 24px; top: 16px; font-size: 5rem; color: var(--primary); opacity: .22; }
+.clients-page .note--2 .note__quote, .clients-page .note--2 .note__author, .clients-page .note--2 .note__role { color: inherit; }
+.clients-page .note--2 .note__role { color: var(--muted); }
+.clients-page .note--2 .note__author { border-top-color: var(--border); }
+.clients-page .note--2 .note__avatar { background: var(--grad); color: var(--on-primary); box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px rgb(200 39 79 / .25); }
+.clients-page .note__quote { font-size: 1.02rem; font-weight: 600; line-height: 1.55; }
+.clients-page .note__author { border-top: 1px solid var(--border); }
+@media (hover: hover) {
+  .clients-page .note:hover, .clients-page .note--2:hover { transform: translateY(-8px); border-color: rgb(200 39 79 / .45); box-shadow: 0 2px 4px rgb(var(--ink-rgb) / .05), 0 28px 54px rgb(200 39 79 / .16); }
+  .clients-page .note:hover::before { transform: scale(1.7); }
+}
+@media (max-width: 991px) { .clients-page .notes { gap: 18px; } }
+.clients-page .note .note__stars { color: #f5a623; font-size: 1.05rem; letter-spacing: 3px; }
+
+/* Contact page: info cards, the quote form and the map use the same clean white card look */
+.contact-page .contact-card, .contact-page .quote { position: relative; overflow: hidden; isolation: isolate; background: var(--surface); border: 1px solid var(--border); border-radius: 26px;
+  box-shadow: 0 1px 2px rgb(var(--ink-rgb) / .04), 0 12px 28px rgb(var(--ink-rgb) / .06); transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s, border-color .4s; }
+.contact-page .contact-card::before, .contact-page .quote::before { content: ""; position: absolute; z-index: -1; right: -70px; top: -70px; width: 190px; height: 190px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(200 39 79 / .13), rgb(107 45 123 / .07) 60%, transparent 72%); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.contact-page .contact-card { gap: 18px; padding: 24px 24px 22px; align-items: center; }
+.contact-page .contact-card .icon-box { width: 58px; height: 58px; border-radius: 18px; border: 0; background: linear-gradient(135deg, var(--primary), var(--plum)); color: #fff; box-shadow: 0 10px 22px rgb(200 39 79 / .28); transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.contact-page .contact-card .icon-box svg { width: 26px; height: 26px; }
+.contact-page .contact-card__title { font-size: 1.2rem; }
+.contact-page .contact-card__action { color: var(--primary); letter-spacing: .02em; }
+.contact-page .contact-card__action::after { content: "\2192"; margin-left: 8px; transition: transform .3s; }
+.contact-page .quote { padding: 30px 26px; }
+@media (min-width: 576px) { .contact-page .quote { padding: 40px 38px; } }
+.contact-page .map-frame { border-radius: 26px; padding: 8px; box-shadow: 0 1px 2px rgb(var(--ink-rgb) / .04), 0 16px 36px rgb(var(--ink-rgb) / .08); }
+.contact-page .map-frame iframe { border-radius: 20px; }
+@media (hover: hover) {
+  .contact-page .contact-card:hover { transform: translateY(-6px); border-color: rgb(200 39 79 / .45); box-shadow: 0 2px 4px rgb(var(--ink-rgb) / .05), 0 24px 48px rgb(200 39 79 / .14); }
+  .contact-page .contact-card:hover::before { transform: scale(1.7); }
+  .contact-page .contact-card:hover .icon-box { transform: rotate(-8deg) scale(1.08); }
+  .contact-page .contact-card:hover .contact-card__action::after { transform: translateX(5px); }
+}
