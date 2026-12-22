@@ -24,20 +24,20 @@
 .slide__box {
   position: relative; display: block; overflow: hidden; aspect-ratio: var(--slide-ar);
   border-radius: 24px; background: var(--surface-2); isolation: isolate;
-  box-shadow: 0 12px 30px rgb(var(--plum-rgb) / .14); transition: box-shadow .4s, translate .4s cubic-bezier(.22,.8,.3,1);
+  transition: box-shadow .4s, translate .4s cubic-bezier(.22,.8,.3,1);
   -webkit-user-drag: none; user-select: none;
 }
 .slide__box img {
   display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none;
   transition: transform .7s cubic-bezier(.22,.8,.3,1);
 }
-.slide__box:hover, .slide__box:focus-visible { box-shadow: 0 20px 44px rgb(var(--plum-rgb) / .26); translate: 0 -4px; }
+.slide__box:hover, .slide__box:focus-visible { translate: 0 -4px; }
 .slide__box:hover img, .slide__box:focus-visible img { transform: scale(1.08); }
 .slide__box:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 3px; }
 .slide__badge {
   position: absolute; z-index: 2; top: 14px; left: 14px; max-width: calc(100% - 28px); padding: 5px 12px; border-radius: var(--r-full);
   font: 700 .68rem var(--font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--plum);
-  background: rgb(var(--white-rgb) / .92); box-shadow: 0 4px 12px rgb(var(--ink-rgb) / .12);
+  background: rgb(var(--white-rgb) / .92); 
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .slide__cap { margin: 12px 4px 0; font-size: .92rem; font-weight: 600; color: var(--text); }
@@ -60,7 +60,7 @@
 
 /* logo boxes (clients): white rounded tiles in a slider */
 .slider--logos { --slide-ar: 2 / 1; --spv-m: 2.2; --spv-t: 4.2; --spv-d: 6.2; --gap: 14px; }
-.slider--logos .slide__box { display: grid; place-items: center; padding: 18px 22px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 8px 22px rgb(var(--ink-rgb) / .08); }
+.slider--logos .slide__box { display: grid; place-items: center; padding: 18px 22px; background: var(--surface); border: 1px solid var(--border); }
 .slider--logos .slide__box img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .slider--logos .slide__box:hover img { transform: scale(1.06); }
 

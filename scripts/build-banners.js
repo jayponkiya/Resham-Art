@@ -46,7 +46,7 @@ const POS = ["left", "centre", "centre", "right", "left", "centre"];
         .composite([{ input: mask, blend: "dest-in" }]).png().toBuffer();
       layers.push({ input: tile, left: x0, top: y0 });
     }
-    await sharp({ create: { width: W, height: H, channels: 3, background: "#1e1e1e" } })
+    await sharp({ create: { width: W, height: H, channels: 3, background: "#1D1F1F" } })
       .composite(layers).webp({ quality: 78 }).toFile(path.join(OUT, `${s.slug}.webp`));
     console.log(`  banner ${s.slug}`);
   }

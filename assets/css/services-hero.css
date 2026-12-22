@@ -1,14 +1,14 @@
 /* Services + category page hero: centred text over drifting glows and a big ghost word */
 .sh { position: relative; overflow: hidden; isolation: isolate; padding-bottom: var(--space-8);
-  background: linear-gradient(160deg, #fdf3f6 0%, #f5eefa 48%, #eef0fb 100%); }
+  background: linear-gradient(#F7F8F8, #F7F8F8); }
 .sh__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .sh__blob { position: absolute; border-radius: 50%; filter: blur(8px); }
-.sh__blob--a { width: 520px; height: 520px; right: -140px; top: -120px; background: radial-gradient(closest-side, rgb(200 39 79 / .22), transparent 72%); animation: sh-drift 14s ease-in-out infinite alternate; }
-.sh__blob--b { width: 460px; height: 460px; left: -160px; bottom: -160px; background: radial-gradient(closest-side, rgb(107 45 123 / .20), transparent 72%); animation: sh-drift 17s ease-in-out infinite alternate-reverse; }
-.sh__blob--c { width: 300px; height: 300px; left: 42%; top: 18%; background: radial-gradient(closest-side, rgb(120 150 240 / .20), transparent 72%); animation: sh-drift 12s ease-in-out infinite alternate; }
+.sh__blob--a { width: 520px; height: 520px; right: -140px; top: -120px; background: linear-gradient(transparent, transparent); animation: sh-drift 14s ease-in-out infinite alternate; }
+.sh__blob--b { width: 460px; height: 460px; left: -160px; bottom: -160px; background: linear-gradient(transparent, transparent); animation: sh-drift 17s ease-in-out infinite alternate-reverse; }
+.sh__blob--c { width: 300px; height: 300px; left: 42%; top: 18%; background: linear-gradient(transparent, transparent); animation: sh-drift 12s ease-in-out infinite alternate; }
 @keyframes sh-drift { from { transform: translate3d(-24px, 10px, 0) scale(1); } to { transform: translate3d(28px, -22px, 0) scale(1.12); } }
 .sh__word { position: absolute; left: 0; bottom: -.12em; display: flex; width: max-content; white-space: nowrap; font: 800 clamp(5rem, 17vw, 15rem)/1 var(--font-heading, system-ui); letter-spacing: .02em; color: transparent;
-  -webkit-text-stroke: 2px rgb(107 45 123 / .16); animation: sh-marquee 38s linear infinite; }
+  -webkit-text-stroke: 2px rgb(85 89 90 / .16); animation: sh-marquee 38s linear infinite; }
 .sh__word span { padding-right: .6em; }
 @keyframes sh-marquee { to { transform: translateX(-50%); } }
 
@@ -16,10 +16,10 @@
 .sh__text { position: relative; width: 100%; max-width: 820px; text-align: center; }
 .sh__text .breadcrumb { justify-content: center; }
 .sh__text h1 { margin: var(--space-4) 0 var(--space-4); font-size: clamp(2.6rem, 6.4vw, 5.2rem); line-height: 1.02; }
-.sh__lead { max-width: 60ch; margin: 0 auto var(--space-5); font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.65; color: var(--text-muted, #5c5066); }
+.sh__lead { max-width: 60ch; margin: 0 auto var(--space-5); font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.65; color: var(--text-muted, #585D5E); }
 .sh__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 26px; }
 .sh__down { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; color: var(--plum); }
-.sh__down svg { width: 40px; height: 40px; padding: 10px; border-radius: 50%; border: 1.5px solid rgb(107 45 123 / .4); animation: sh-bob 1.8s ease-in-out infinite; transition: background .3s, color .3s, border-color .3s; }
+.sh__down svg { width: 40px; height: 40px; padding: 10px; border-radius: 50%; border: 1.5px solid rgb(85 89 90 / .4); animation: sh-bob 1.8s ease-in-out infinite; transition: background .3s, color .3s, border-color .3s; }
 .sh__down:hover svg { background: var(--plum); color: #fff; border-color: var(--plum); }
 @keyframes sh-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 

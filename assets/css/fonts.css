@@ -1,17 +1,17 @@
-/* Typography: option 3 (chosen by the client). Tokens: --font-heading, --font-body, --font-accent. */
+/* Typography: one family for the whole site, Ubuntu. */
 
-/* OPTION 3: Archivo Black + DM Sans, accent = Londrina Outline */
 :root {
-  --font-heading: "Archivo Black", "DM Sans", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-accent: "Londrina Outline", "Archivo Black", system-ui, sans-serif;
+  --font-heading: "Ubuntu", system-ui, sans-serif;
+  --font-body: "Ubuntu", system-ui, sans-serif;
+  --font-accent: "Ubuntu", system-ui, sans-serif;
+  --font-mono: "Ubuntu", system-ui, sans-serif;
   font-synthesis: none;
   --font-head: var(--font-heading);
 }
 
-/* Wide display faces: calmer tracking and line-height, long words may wrap instead of overflowing */
+/* Headings: calmer tracking and line-height, long words may wrap instead of overflowing */
 
-html :is(h1, h2, h3, h4) { font-weight: 400; letter-spacing: -0.005em; line-height: 1.08; overflow-wrap: anywhere; }
+html :is(h1, h2, h3, h4) { font-weight: 700; letter-spacing: -0.005em; line-height: 1.08; overflow-wrap: anywhere; }
 
 /* ===== Utilities ===== */
 .text-outline,
@@ -38,13 +38,6 @@ html :is(h1, h2, h3, h4) { font-weight: 400; letter-spacing: -0.005em; line-heig
 }
 .word.text-outline-primary { overflow: hidden; }
 
-/* Outline faces already draw the outline: no extra stroke, colour comes from the text colour */
-html :is(.text-outline, .text-outline-primary, .hl.text-outline-primary) {
-  -webkit-text-stroke: 0;
-  -webkit-text-fill-color: currentColor;
-}
-html .text-outline { color: var(--plum); }
-html :is(.text-outline-primary) { color: var(--primary); }
 
 /* Big outlined numbers, years and watermark words use the accent face */
 

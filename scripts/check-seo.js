@@ -60,7 +60,7 @@ for (const rel of pages) {
   for (const p of REQUIRED_TW) if (!meta(html, "name", p)) issues.push(`${rel}: missing ${p}`);
   if (meta(html, "property", "og:url") && meta(html, "property", "og:url") !== expectedUrl) issues.push(`${rel}: og:url does not match canonical`);
   if (meta(html, "property", "og:title") !== meta(html, "name", "twitter:title") && title) warn.push(`${rel}: og:title and twitter:title differ`);
-  if (!/<meta name="theme-color" content="#F7F6F9"/.test(html)) issues.push(`${rel}: missing theme-color #F7F6F9`);
+  if (!/<meta name="theme-color" content="#F7F8F8"/.test(html)) issues.push(`${rel}: missing theme-color #F7F8F8`);
   if (!/<meta name="color-scheme" content="light"/.test(html)) issues.push(`${rel}: missing color-scheme light`);
   if (!/rel="manifest"/.test(html)) issues.push(`${rel}: missing manifest link`);
   if (!/rel="icon"/.test(html) || !/rel="apple-touch-icon"/.test(html)) issues.push(`${rel}: missing favicon links`);
@@ -162,7 +162,7 @@ if (!fs.existsSync(mf)) issues.push("site.webmanifest is missing");
 else {
   try {
     const j = JSON.parse(fs.readFileSync(mf, "utf8"));
-    if (j.theme_color !== "#F7F6F9") issues.push("site.webmanifest theme_color is not #F7F6F9");
+    if (j.theme_color !== "#F7F8F8") issues.push("site.webmanifest theme_color is not #F7F8F8");
     (j.icons || []).forEach((i) => { if (!fs.existsSync(path.join(ROOT, i.src.replace(/^\//, "")))) issues.push(`site.webmanifest icon missing: ${i.src}`); });
   } catch (e) { issues.push("site.webmanifest is not valid JSON"); }
 }

@@ -1,50 +1,50 @@
 /* Design tokens: single source of truth. Never hardcode colors elsewhere. */
 :root {
   /* Colors */
-  --bg: #F7F6F9;
-  --bg-2: #EFEDF3;
+  --bg: #F7F8F8;
+  --bg-2: #F0F0F0;
   --surface: #FFFFFF;
-  --surface-2: #F3F0F6;
-  --border: #E2DDE8;
-  --primary: #C8274F;
-  --primary-hover: #A81F41;
-  --primary-text: #A81F41; /* primary tint for text on dark surfaces, AA on all surfaces */
-  --plum: #6A3469;
-  --plum-deep: #2A1230;
-  --on-dark: #F4EEF7;
-  --on-dark-muted: #CDBFD6;
-  --on-dark-border: #4A2B50;
-  --on-dark-accent: #F26B87;
-  --plum-light: #8A5A89;
-  --text: #1B1220;
-  --muted: #6B6275;
-  --grad: linear-gradient(135deg,#C8274F,#6A3469);
+  --surface-2: #F3F3F3;
+  --border: #E2E3E3;
+  --primary: #D95A43;
+  --primary-hover: #D7533C;
+  --primary-text: #D7533C; /* primary tint for text on dark surfaces, AA on all surfaces */
+  --plum: #55595A;
+  --plum-deep: #2B2D2E;
+  --on-dark: #F2F3F3;
+  --on-dark-muted: #C9CBCC;
+  --on-dark-border: #3C3F3F;
+  --on-dark-accent: #E48979;
+  --plum-light: #6F7475;
+  --text: #18191A;
+  --muted: #686D6F;
+  --grad: linear-gradient(#D95A43, #D95A43);
   --whatsapp: #25D366;
   --whatsapp-hover: #1EBE5A;
   --on-whatsapp: #07210F;
 
   --on-primary: #FFFFFF;
-  --cmyk-c: #00AEEF;
-  --cmyk-m: #EC008C;
-  --cmyk-y: #FFE600;
-  --cmyk-k: #1A1A1A;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --paper: #FBF8F3;
-  --paper-line: #B9AFA3;
-  --star: #B7791F;
-  --ink-rgb: 27 18 32;
+  --cmyk-c: #55595A;
+  --cmyk-m: #D95A43;
+  --cmyk-y: #D95A43;
+  --cmyk-k: #191A1B;
+  --font-mono: "Ubuntu", system-ui, sans-serif;
+  --paper: #F7F7F7;
+  --paper-line: #ACAFB0;
+  --star: #D95A43;
+  --ink-rgb: 24 25 26;
   --white-rgb: 255 255 255;
-  --primary-rgb: 200 39 79;
-  --plum-rgb: 106 52 105;
-  --cmyk-c-rgb: 0 174 239;
-  --cmyk-m-rgb: 236 0 140;
+  --primary-rgb: 217 90 67;
+  --plum-rgb: 85 89 90;
+  --cmyk-c-rgb: 116 122 123;
+  --cmyk-m-rgb: 216 88 66;
   --live-rgb: 47 212 126;
   --header-bg: color-mix(in srgb, var(--bg) 82%, transparent);
   --overlay: color-mix(in srgb, var(--bg) 75%, transparent);
 
   /* Typography */
-  --font-head: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Ubuntu", system-ui, sans-serif;
+  --font-body: "Ubuntu", system-ui, sans-serif;
   --fs-h1: clamp(2.5rem, 5vw, 4.5rem);
   --fs-h2: clamp(1.8rem, 3.5vw, 3rem);
   --fs-h3: 1.25rem;

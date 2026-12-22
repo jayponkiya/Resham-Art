@@ -25,10 +25,10 @@
 .show__card {
   --s: .9; --o: .55;
   position: relative; isolation: isolate; overflow: hidden; height: var(--card-h); border-radius: 28px;
-  background: var(--plum-deep); box-shadow: 0 24px 56px rgb(var(--plum-rgb) / .28);
+  background: var(--plum-deep); 
   transform: scale(var(--s)); opacity: var(--o);
 }
-.show.is-active .show__card { box-shadow: 0 30px 70px rgb(var(--plum-rgb) / .38); }
+.show.is-active .show__card { }
 .show__media { position: absolute; inset: 0; overflow: hidden; }
 .show__media img {
   display: block; width: 100%; height: 100%; object-fit: cover; will-change: transform;

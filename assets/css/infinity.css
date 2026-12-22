@@ -1,27 +1,39 @@
-/* Home: work images on a tilted figure eight, statement top left, title inside the lower left loop
+/* Home: work images on a tilted figure eight, service words and statement top left, title inside the lower left loop
    (assets/js/infinity.js moves the images; the start positions are baked into the HTML). Sizes are in cqw of the stage. */
-.inf { padding-block: var(--space-7); background: var(--bg); overflow-x: clip; }
-.inf__wrap { display: grid; grid-template-columns: minmax(200px, 22%) 1fr; gap: var(--space-5); align-items: start; }
+.inf { padding-block: var(--space-5) var(--space-7); background: var(--bg); overflow-x: clip; }
+.inf__tags { display: flex; flex-wrap: wrap; align-items: center; max-width: 1760px; margin: 0 auto var(--space-4); padding: 0 var(--gutter); list-style: none; font-size: clamp(.8rem, 1.25vw, 1.25rem); font-weight: 700; text-transform: uppercase; color: var(--text); }
+.inf__tags li { margin: 0; }
+.inf__tags li + li::before { content: ""; display: inline-block; width: .28em; height: .28em; margin: 0 .8em; border-radius: 50%; background: var(--primary); vertical-align: middle; }
+.inf__wrap { display: grid; grid-template-columns: minmax(260px, 17%) 1fr; gap: var(--space-4); align-items: start; max-width: 1760px; }
 .inf__intro { margin: var(--space-6) 0 0; font-size: clamp(1rem, 1.45vw, 1.35rem); line-height: 1.45; font-weight: 300; color: var(--text); }
 .inf__intro b { font-weight: 700; }
 .inf__right { min-width: 0; }
-.inf__stage { container-type: inline-size; position: relative; width: 100%; max-width: 980px; margin-left: auto; aspect-ratio: 930 / 510; }
-.inf__title { position: absolute; z-index: 400; left: 26%; top: 57%; transform: translate(-50%, -50%); margin: 0; display: grid; justify-items: center; text-align: center; white-space: nowrap; font-weight: 300; text-transform: uppercase; color: var(--text); }
-.inf__title span { font-size: 4.1cqw; letter-spacing: .08em; line-height: 1.1; font-weight: 300; }
-.inf__title small { font-size: 2.9cqw; letter-spacing: .02em; line-height: 1.15; }
+.inf__stage { isolation: isolate; container-type: inline-size; position: relative; width: 100%; aspect-ratio: 1300 / 620; }
+.inf__title { position: absolute; z-index: 400; left: 26%; top: 57%; transform: translate(-50%, -50%); margin: 0; display: grid; justify-items: center; text-align: center; white-space: nowrap; font-weight: 700; text-transform: uppercase; color: var(--text); }
+.inf__title span { font-size: 3.3cqw; letter-spacing: .08em; line-height: 1.1; font-weight: 700; }
+.inf__title small { font-size: 2.35cqw; letter-spacing: .02em; line-height: 1.15; }
 .inf__dots { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
-.inf__dot { --k: 1; position: absolute; width: calc(var(--s) * var(--k) * 1cqw); aspect-ratio: 1; margin: calc(var(--s) * var(--k) * -.5cqw) 0 0 calc(var(--s) * var(--k) * -.5cqw); border-radius: 50%; overflow: hidden; background: #fff; transition: scale .35s; }
+.inf__dot { position: absolute; width: calc(var(--s) * 1 * 1cqw); aspect-ratio: 1; margin: calc(var(--s) * 1 * -.5cqw) 0 0 calc(var(--s) * 1 * -.5cqw); border-radius: 50%; overflow: hidden; background: #fff; transition: scale .35s; }
 .inf__dot:hover { scale: 1.25; }
 .inf__dot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 991px) {
-  .inf { padding-block: var(--space-6); }
+  .inf { padding-block: var(--space-4) var(--space-6); }
+  .inf__tags { justify-content: center; }
+  .inf__tags li + li::before { margin: 0 .5em; }
   .inf__wrap { grid-template-columns: 1fr; gap: var(--space-4); }
   .inf__right { order: -1; }
+  .inf__stage { aspect-ratio: 930 / 510; }
   .inf__intro { margin: 0; text-align: center; }
 }
 @media (max-width: 575px) {
-  .inf__dot { --k: 1.15; }
+  .inf__tags { font-size: .72rem; }
   .inf__title span { font-size: 4cqw; letter-spacing: .04em; }
   .inf__title small { font-size: 2.8cqw; }
 }
 @media (prefers-reduced-motion: reduce) { .inf__dot { transition: none; } }
+/* desktop: the whole section is exactly one screen, with equal room above and below the content */
+@media (min-width: 992px) {
+  #main > .inf:first-child { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-bottom: var(--space-6); padding-top: calc(var(--header-h) + var(--space-6)); }
+  .inf__tags, .inf__wrap { width: 100%; }
+  .inf__stage { max-width: calc((100svh - var(--header-h) - var(--space-6) * 2 - 70px) * 1300 / 620); margin-inline: auto; }
+}

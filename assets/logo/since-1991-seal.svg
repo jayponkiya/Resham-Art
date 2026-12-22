@@ -6,7 +6,7 @@
     @media (prefers-reduced-motion: reduce) { .ring { animation: none; } }
   </style>
   <defs><path id="c" d="M60 60 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0"/></defs>
-  <circle cx="60" cy="60" r="58" fill="#2a1230"/>
+  <circle cx="60" cy="60" r="58" fill="#2B2D2E"/>
   <circle cx="60" cy="60" r="35" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1"/>
   <g class="ring"><text font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="800" fill="#ffffff"><textPath href="#c" startOffset="0" textLength="292" lengthAdjust="spacing">DESIGNING • PRINTING • ADVERTISING • BRANDING •</textPath></text></g>
   <g transform="rotate(-12 60 60)">
