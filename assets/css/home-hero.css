@@ -1,17 +1,16 @@
-/* Home banner: giant "RESHAM ART" word with a rounded image card sitting over its middle (cycles through work samples) */
-.hx { position: relative; display: grid; place-items: center; min-height: calc(100svh - var(--header-h)); padding: 40px var(--gutter, 24px) 110px; background: var(--bg); overflow: clip; isolation: isolate; text-align: center; }
+/* Home banner: giant "RESHAM ART" word with a rounded image card sitting over its middle (work samples stack up and leave on scroll) */
+.hx { position: relative; background: var(--bg); overflow: clip; isolation: isolate; text-align: center; }
+.hx__pin { position: relative; display: grid; place-items: center; min-height: calc(100svh - var(--header-h)); padding: 40px var(--gutter, 24px) 110px; }
+.hx.is-scroll { overflow: visible; height: calc(100svh + var(--steps) * 80svh); }
+.hx.is-scroll .hx__pin { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: clip; }
+/* every sample is its own card in the stack; the top one slides up and away on scroll */
+.hx.is-scroll .hx__card { overflow: visible; background: none; box-shadow: none; }
+.hx.is-scroll .hx__slide { opacity: 1; border-radius: clamp(16px, 2vw, 28px); overflow: hidden; background: #ece9f1; box-shadow: 0 0 0 5px #fff, 0 14px 34px rgb(40 20 60 / .2); transition: transform .25s ease-out; }
 .hx__word { position: relative; z-index: 1; display: flex; justify-content: center; gap: .22em; margin: 0; font: 500 clamp(3.4rem, 15.4vw, 17rem)/.9 "DM Sans", var(--font-body, sans-serif); letter-spacing: -.045em; text-transform: uppercase; color: #000; white-space: nowrap; user-select: none; }
 .hx__part { display: inline-block; will-change: transform; }
 .hx__part .ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .04em; }
 .hx__part .ch > i { display: inline-block; font-style: normal; will-change: transform; }
 .hx__stage { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
-/* stacked, tilted sheets peeking out from behind the card */
-.hx__blobs { position: absolute; width: clamp(150px, 19.5vw, 300px); aspect-ratio: 4 / 4.7; }
-.hx__blobs i { position: absolute; inset: 0; border-radius: clamp(16px, 2vw, 28px); background: linear-gradient(160deg, rgb(205 224 255 / .95), rgb(232 241 255 / .85)); box-shadow: 0 14px 40px rgb(120 160 230 / .25); animation: hx-sway 7s ease-in-out infinite alternate; }
-.hx__blobs i:nth-child(1) { transform: translate(-7%, 4%) rotate(-9deg); background: linear-gradient(160deg, rgb(214 230 255 / .95), rgb(240 246 255 / .8)); }
-.hx__blobs i:nth-child(2) { transform: translate(7%, -5%) rotate(8deg); animation-delay: -2s; animation-direction: alternate-reverse; background: linear-gradient(160deg, rgb(196 218 255 / .95), rgb(226 238 255 / .85)); }
-.hx__blobs i:nth-child(3) { transform: translate(11%, 2%) rotate(17deg); animation-delay: -4s; opacity: .7; background: linear-gradient(160deg, rgb(247 205 220 / .9), rgb(237 226 252 / .8)); }
-@keyframes hx-sway { from { rotate: -2.5deg; } to { rotate: 2.5deg; } }
 .hx__card { position: relative; width: clamp(150px, 19.5vw, 300px); aspect-ratio: 4 / 4.7; border-radius: clamp(16px, 2vw, 28px); overflow: hidden; background: #ece9f1; box-shadow: 0 30px 80px rgb(40 20 60 / .25); pointer-events: auto; }
 .hx__slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.12); transition: opacity .9s ease, transform 1.6s cubic-bezier(.2, .7, .2, 1); }
 .hx__slide.is-on { opacity: 1; transform: scale(1); }
@@ -27,5 +26,5 @@
 .hx__down svg { width: 20px; height: 20px; stroke-width: 1.5; animation: sd-bob 1.8s ease-in-out infinite; }
 .hx__down:hover { background: #000; color: #fff; }
 @media (max-width: 575px) { .hx__foot { flex-direction: column; align-items: flex-start; bottom: 40px; } .hx__foot p:last-child { text-align: left; } }
-@media (prefers-reduced-motion: reduce) { .hx__blobs i, .hx__down svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hx__down svg { animation: none; } }
 .hx__foot p:last-child { margin-right: 76px; }

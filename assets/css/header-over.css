@@ -5,7 +5,7 @@
 #main > .page-hero:first-child { padding-top: calc(var(--space-8) + var(--header-h)); }
 #main > .page-hero--md:first-child { padding-top: calc(var(--space-7) + var(--header-h)); }
 #main > .nf:first-child { padding-top: calc(var(--header-h) + 2rem); }
-#main > .hx:first-child { min-height: 100svh; padding-top: calc(var(--header-h) + 24px); }
+#main > .hx:first-child .hx__pin { min-height: 100svh; padding-top: calc(var(--header-h) + 24px); }
 /* a dark-banner page keeps its own white nav treatment (service-detail.css) */
 #main > .mvv:first-child { padding-top: calc(var(--space-8) + var(--header-h)); }
 #main > .sh:first-child { padding-top: calc(var(--header-h) + var(--space-6)); }
