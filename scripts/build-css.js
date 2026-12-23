@@ -9,7 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const CSS = path.join(ROOT, "assets", "css");
-const ORDER = ["variables", "fonts", "base", "layout", "components", "pages", "service-detail", "services-hero", "header-over", "journey", "infinity", "cursor", "protect", "slider", "showcase", "stats", "intro"];
+const ORDER = ["variables", "fonts", "base", "layout", "components", "pages", "service-detail", "services-hero", "header-over", "journey", "infinity", "cursor", "protect", "slider", "showcase", "stats", "intro", "light", "orange"];
 
 function minify(css) {
   return css.replace(/\/\*[\s\S]*?\*\//g, "")

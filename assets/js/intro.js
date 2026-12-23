@@ -26,12 +26,7 @@
   var q = function (s) { return intro.querySelector(s); };
   var stage = q(".intro__stage"), panA = q(".intro__panel--a"), panB = q(".intro__panel--b");
   var pieces = intro.querySelectorAll(".intro__pc"), line = q(".intro__line");
-  var word = intro.querySelectorAll(".intro__word span"), cards = intro.querySelectorAll(".intro__card");
-  var letters = [];
-  Array.prototype.forEach.call(word, function (w) {
-    var t = w.textContent; w.textContent = "";
-    t.split("").forEach(function (c) { var l = document.createElement("i"); l.textContent = c; w.appendChild(l); letters.push(l); });
-  });
+  var letters = intro.querySelectorAll(".intro__word i"), cards = intro.querySelectorAll(".intro__card");
   var center = q(".intro__center"), pct = q(".intro__pct"), skip = q(".intro__skip");
 
   // rolling digits: hundreds / tens / ones, each a column 0-9 (+ a repeated 0 so the ones column wraps seamlessly)
@@ -97,35 +92,27 @@
     .to(center, { opacity: 0, y: -40, duration: 0.4, ease: "power2.in" }, "show")
     // the banner: letters rise, the deck pops in, then every card flies to its own spot around the word
     .fromTo(letters, { yPercent: 110, rotation: 12, opacity: 0 }, { yPercent: 0, rotation: 0, opacity: 1, duration: 0.7, stagger: 0.045, ease: "back.out(1.6)" }, "show+=0.3")
-    .fromTo(cards, { y: 120, scale: 0.4, opacity: 0, rotation: -30 }, { y: 0, scale: 1, opacity: 1, rotation: function (i) { return (i % 2 ? 1 : -1) * Math.min(i, 4) * 4; }, duration: 0.6, stagger: { each: 0.04, from: "end" }, ease: "back.out(1.5)" }, "show+=0.45");
-  // spots as fractions of the screen, kept clear of the word in the middle
+    .to(q(".intro__bg"), { opacity: 1, duration: 0.45, ease: "none" }, "show+=0.1")
+    .call(function () { intro.classList.add("is-orange"); }, null, "show+=0.3")
+    .fromTo(cards, { y: 120, scale: 0.4, opacity: 0, rotation: -90 }, { y: 0, scale: 1, opacity: 1, rotation: function (i) { return i % 2 ? 25 : -25; }, duration: 0.6, stagger: { each: 0.04, from: "end" }, ease: "back.out(1.5)" }, "show+=0.45");
+  // four cards around the word: two above, two below (spots are fractions of the screen)
   var small = vw < 576;
-  var spots = small
-    ? [[-0.3, -0.3], [0.3, -0.27], [-0.3, 0.27], [0.3, 0.3], [-0.04, -0.2], [0.04, 0.19], [-0.27, -0.15], [0.28, 0.15]]
-    : [[-0.36, -0.29], [0.33, -0.31], [-0.4, 0.28], [0.36, 0.23], [-0.12, -0.33], [0.11, 0.32], [-0.17, 0.33], [0.13, -0.34]];
-  if (!small) spots[6] = [-0.19, 0.3];
-  // phones: a straight grid as wide as the title, two rows above it and two below, the same gap everywhere
-  var phoneScale = 1;
-  if (small) {
-    var title = q(".intro__word"), GAP = 14, APART = 26, half = title.offsetHeight / 2;
-    var side = Math.min((title.offsetWidth - GAP) / 2, (vh / 2 - 60 - half - APART - GAP) / 2);
-    var dx = (side + GAP) / 2 / vw, near = (half + APART + side / 2) / vh, far = near + (side + GAP) / vh;
-    phoneScale = side / 112;
-    spots = [[-dx, -far], [dx, -far], [-dx, far], [dx, far], [-dx, -near], [dx, -near], [-dx, near], [dx, near]];
-  }
+  var side = cards[0].offsetWidth, half = q(".intro__word").offsetHeight / 2;
+  var dx = small ? (side * 0.5 + 22) / vw : 0.13;
+  var dy = Math.min(half + side * 0.66 + (small ? 40 : vw * 0.02), vh / 2 - side * 0.66 - 8) / vh;
+  var spots = [[-dx, -dy], [dx, -dy], [-dx, dy], [dx, dy]];
   Array.prototype.forEach.call(cards, function (card, i) {
-    var s = spots[i], at = "show+=" + (1.3 + i * 0.13), turn = small ? 0 : (i % 2 ? 1 : -1) * (6 + (i % 3) * 4);
+    var s = spots[i], at = "show+=" + (1.2 + i * 0.16);
     card.style.zIndex = cards.length - i;
-    tl.to(card, { x: s[0] * vw, y: s[1] * vh, scale: small ? phoneScale : 0.56, rotation: turn, duration: 0.85, ease: "back.out(1.3)" }, at)
+    tl.to(card, { x: s[0] * vw, y: s[1] * vh, duration: 0.85, ease: "back.out(1.3)" }, at)
       .fromTo(card, { rotationY: 180 }, { rotationY: 0, duration: 0.85, ease: "power2.out", immediateRender: false }, at);
   });
-  // the small labels and the counter step aside so the collage stays clean
-  tl.to([intro.querySelectorAll(".intro__card span"), pct], { opacity: 0, duration: 0.3 }, "show+=1.2");
-  var spread = 1.3 + (cards.length - 1) * 0.13 + 0.85;
-  if (!small) tl.to(cards, { y: "-=14", duration: 0.45, stagger: 0.05, yoyo: true, repeat: 1, ease: "sine.inOut" }, "show+=" + spread);
+  tl.to(pct, { opacity: 0, duration: 0.3 }, "show+=1.2");
+  var spread = 1.2 + (cards.length - 1) * 0.16 + 0.85;
+  tl.to(cards, { y: "-=14", duration: 0.45, stagger: 0.08, yoyo: true, repeat: 1, ease: "sine.inOut" }, "show+=" + spread);
   // ...and everything rushes past the viewer as the screen opens
   var out = landed + 1.15 + spread + 1.0;
-  tl.to(cards, { x: function (i) { return spots[i][0] * vw * 2.4; }, y: function (i) { return spots[i][1] * vh * 2.4; }, scale: 1.3, opacity: 0, duration: 0.45, ease: "power2.in" }, out - 0.15)
+  tl.to(cards, { x: function (i) { return spots[i][0] * vw * 3; }, y: function (i) { return spots[i][1] * vh * 2.4; }, scale: 1.3, opacity: 0, duration: 0.45, ease: "power2.in" }, out - 0.15)
     .to(letters, { opacity: 0, scale: 1.15, duration: 0.35, ease: "power2.in" }, out - 0.1);
   tl.to(counter, { v: 100, duration: out, ease: "power1.inOut", onUpdate: paint }, 0)
     .addLabel("out", out)

@@ -49,12 +49,17 @@ html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 10000
 .intro__hx > * { grid-area: 1 / 1; }
 .intro__deck { z-index: 2; perspective: 900px; }
 .intro__word { z-index: 1; }
-.intro__word { display: flex; gap: .22em; margin: 0; font: 500 clamp(3.4rem, 15.4vw, 17rem)/.9 "Ubuntu", var(--font-body, sans-serif); letter-spacing: -.045em; text-transform: uppercase; color: #000; white-space: nowrap; }
-.intro__word span { display: inline-block; }
-.intro__word i { display: inline-block; font-style: normal; opacity: 0; }
-.intro__word span:last-child i { background: linear-gradient(var(--primary), var(--primary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.intro__deck { position: relative; width: clamp(150px, 19.5vw, 300px); aspect-ratio: 4 / 4.7; }
-.intro__card { position: absolute; inset: 0; opacity: 0; border-radius: clamp(16px, 2vw, 28px); overflow: hidden; background: #ECEDEE; will-change: transform; }
-.intro__card img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.intro__card span { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 6px 12px; border-radius: 999px; background: #fff; color: #101112; font: 500 clamp(.62rem, .95vw, .85rem)/1.2 "Ubuntu", sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 575px) { .intro__word { font-size: 12.5vw; } .intro__deck { width: 112px; aspect-ratio: 1; } .intro__card { border-radius: 14px; } .intro__card span { display: none; } }
+.intro__word { display: flex; align-items: flex-end; width: 80vw; margin: 0; }
+.intro__word i { display: block; flex: none; opacity: 0; }
+.intro__word img { display: block; width: 100%; height: auto; }
+.intro__deck { position: relative; width: clamp(120px, 12.4vw, 240px); aspect-ratio: 1; }
+.intro__card { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; border-radius: 14%; background: #fff; will-change: transform; }
+.intro__card span { color: #101112; font: 700 clamp(.82rem, 1.35vw, 1.6rem)/1 "Ubuntu", sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+
+/* the orange scene: the word turns white and fades towards its foot */
+.intro__bg { position: absolute; inset: 0; z-index: 1; background: #DA5D3D; opacity: 0; }
+.intro__word { -webkit-mask-image: linear-gradient(rgb(0 0 0 / .22), rgb(0 0 0 / .02)); mask-image: linear-gradient(rgb(0 0 0 / .22), rgb(0 0 0 / .02)); }
+.intro__word img { filter: brightness(0) invert(1); }
+.intro.is-orange .intro__skip { color: #fff; border-color: rgb(255 255 255 / .6); }
+.intro__skip { z-index: 2; }
+@media (max-width: 575px) { .intro__word { width: 88vw; } .intro__deck { width: 122px; } .intro__card span { font-size: .8rem; } }

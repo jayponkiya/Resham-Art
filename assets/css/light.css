@@ -1,0 +1,37 @@
+/* Light theme in the colours of the reference artwork. One wash only: gray on the left, peach on the right,
+   the same at every height, so every page and section looks alike. */
+:root {
+  --primary: #DA5D3D; --primary-hover: #C94E30; --primary-text: #C94E30; --plum: #474B4E; --star: #DA5D3D;
+  --bg: #F8F5F4; --bg-2: #F8F5F4; --surface: #FFFFFF; --surface-2: #F4F1F0; --border: #E6E1DF;
+  --grad: linear-gradient(135deg, #E56B48 0%, #DA5D3D 55%, #C94E30 100%);
+}
+html { background: #F8F5F4; }
+body { background: linear-gradient(90deg, #E9EAEC 0%, #F8F5F4 38%, #F8F5F4 62%, #FCE7DD 100%); }
+.btn--primary, .icon-box--grad, .cat__icon { background-image: var(--grad); }
+
+/* big footer word: orange gradient fill in place of the outline */
+.site-footer__big { -webkit-text-stroke: 0; color: transparent; background: linear-gradient(180deg, #F08A66 0%, #DA5D3D 45%, rgb(218 93 61 / .12) 100%); -webkit-background-clip: text; background-clip: text; }
+
+/* sections let the wave show through */
+.inf, .section--alt, .sh { background: transparent; }
+/* service pages scroll over a sticky photo banner, so what follows it must stay opaque */
+body:has(.sd) .cta-banner.cta3, body:has(.sd) .site-footer { background: linear-gradient(90deg, #E9EAEC 0%, #F8F5F4 38%, #F8F5F4 62%, #FCE7DD 100%); }
+.marquee { background: transparent; }
+
+/* nothing dark: the closing banner and footer are light too */
+.cta3, .cta-banner.cta3, .site-footer {
+  --on-dark: #18191A; --on-dark-muted: #4E5354; --on-dark-border: #DDD9D8; --on-dark-accent: #C94E30; --plum-deep: #FFFFFF; --surface: #FFFFFF; --text: #18191A; --muted: #4E5354; --border: #E2E3E3;
+  color: #18191A; background: transparent;
+}
+.cta3 h2, .site-footer h2, .site-footer h3, .site-footer h4 { color: #18191A; }
+.site-footer__col--contact { background: rgb(255 255 255 / .85); }
+.site-footer__col--contact, .site-footer__col--contact a, .site-footer__col--contact li, .site-footer__col--contact span { color: #18191A; }
+.site-footer .social__link { background: #fff; color: #18191A; border: 1px solid #E2E3E3; }
+.site-footer .social__link:hover { background: #DA5D3D; color: #fff; }
+.cta-banner.cta3 .cta3__body, .cta-banner.cta3 .cta3__body h2, .cta-banner.cta3 .cta3__note { color: #18191A; }
+.cta-banner.cta3 .cta3__body p { color: #4E5354; }
+.cta-banner.cta3 .btn--call { color: #18191A; border-color: #6F7475; }
+.flow__chips li { color: #18191A; }
+:is(.home,.clients-page) .note--2 .note__stars { color: #fff; }
+body:has(.sd) .cta-banner.cta3, body:has(.sd) .site-footer { position: relative; z-index: 2; background: linear-gradient(90deg, #E9EAEC 0%, #F8F5F4 38%, #F8F5F4 62%, #FCE7DD 100%); }
+#main .marquee, #main .section--alt { background: transparent; border-block-color: transparent; }

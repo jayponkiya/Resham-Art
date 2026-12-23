@@ -1,0 +1,36 @@
+/* light orange theme: every page on a pale orange, one shade all the way down so sections run into each other; cards stay white */
+body { background: #FDF0EC; }
+body #main > section:not(.inf):not(.sd-hero), body #main .section--alt, body .cta-banner.cta3, body .marquee { background: #FDF0EC; }
+body .site-footer { background: #FDF0EC; }
+
+/* home page first section: solid brand orange (M75 Y75 K10) */
+body.home #main > .inf { background: #DA5D3D; }
+/* keep the logo on white over the orange */
+body.home .site-header .site-header__inner::before, body.home .site-header:not(.is-scrolled) .site-header__inner::before { background: #fff; border-color: #E6E1DF; }
+.inf .inf__tags li, .inf .inf__wrap p, .inf .inf__wrap p b, .inf .inf__wrap p strong, .inf .inf__wrap p span, .inf .inf__title, .inf .inf__title span { color: #fff; }
+.inf .inf__tags li::before, .inf .inf__tags li::after { background: #fff; color: #fff; }
+
+/* larger intro lines in the first section */
+.inf .inf__wrap p { font-size: clamp(1.2rem, 1.55vw, 1.85rem); line-height: 1.55; }
+@media (min-width: 992px) { .inf .inf__wrap { grid-template-columns: minmax(300px, 21%) 1fr; } }
+
+/* "Creativity" alone in a cursive hand */
+.inf .inf__title span { font-family: "Dancing Script", cursive; font-weight: 700; text-transform: none; letter-spacing: 0; font-size: 1.75em; line-height: 1.15; }
+.inf .inf__title { left: 21.5%; top: 58%; } /* centre of the widest part of the left loop */
+
+/* entrance of the first section, after the intro */
+html.intro-on .inf:not(.is-in) :is(.inf__tags li, .inf__wrap p, .inf__title, .inf__dot) { opacity: 0; }
+.inf.is-in .inf__tags li { animation: inf-up .7s cubic-bezier(.22,1,.36,1) backwards; }
+.inf.is-in .inf__wrap p { animation: inf-left .9s .45s cubic-bezier(.22,1,.36,1) backwards; }
+.inf.is-in .inf__title span { display: block; animation: inf-write 1.4s .7s ease-out backwards; }
+.inf.is-in .inf__title small { animation: inf-up .8s 1.7s cubic-bezier(.22,1,.36,1) backwards; }
+.inf.is-in .inf__dot { animation: inf-pop .8s cubic-bezier(.34,1.56,.64,1) backwards; animation-delay: calc(var(--i, 0) * 60ms + .15s); }
+.inf.is-in .inf__tags li:nth-child(1) { animation-delay: 0s; }
+.inf.is-in .inf__tags li:nth-child(2) { animation-delay: 0.12s; }
+.inf.is-in .inf__tags li:nth-child(3) { animation-delay: 0.24s; }
+.inf.is-in .inf__tags li:nth-child(4) { animation-delay: 0.36s; }
+@keyframes inf-up { from { opacity: 0; translate: 0 28px; } }
+@keyframes inf-left { from { opacity: 0; translate: -40px 0; } }
+@keyframes inf-write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+@keyframes inf-pop { from { opacity: 0; scale: 0; rotate: -90deg; } }
+@media (prefers-reduced-motion: reduce) { .inf.is-in * { animation: none !important; } }
