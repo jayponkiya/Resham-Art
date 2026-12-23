@@ -1,9 +1,17 @@
-/* light orange theme: every page on a pale orange, one shade all the way down so sections run into each other; cards stay white */
-body { background: #FDF0EC; }
-body #main > section:not(.inf):not(.sd-hero), body #main .section--alt, body .cta-banner.cta3, body .marquee { background: #FDF0EC; }
-body .site-footer { background: #FDF0EC; }
-
-/* home page first section: solid brand orange (M75 Y75 K10) */
+/* light theme: soft grey and peach on off-white, one continuous background; cards stay white */
+/* light grey (top left) to white to peach (right), drawn in CSS only. Each glow fades out inside its
+   own tile, so the tile repeats down the page with no seam and scrolls with the content. */
+body {
+  background-color: #F8F5F4;
+  background-image:
+    radial-gradient(70% 34% at 0% 34%, rgb(178 182 190 / .42), rgb(178 182 190 / 0) 100%),
+    radial-gradient(75% 36% at 100% 66%, rgb(255 170 128 / .38), rgb(255 170 128 / 0) 100%);
+  background-size: 100% 1600px;
+  background-repeat: repeat-y;
+}
+body #main > section:not(.inf):not(.sd-hero), body #main .section--alt, body .cta-banner.cta3, body .marquee, body .site-footer { background: transparent; }
+/* service pages scroll over a sticky photo, so their sections stay solid */
+body.service-page #main > section:not(.sd-hero) { background: #F8F5F4; }
 body.home #main > .inf { background: #DA5D3D; }
 /* keep the logo on white over the orange */
 body.home .site-header .site-header__inner::before, body.home .site-header:not(.is-scrolled) .site-header__inner::before { background: #fff; border-color: #E6E1DF; }
