@@ -11,3 +11,8 @@ body .btn--call:hover, body .btn--call:focus-visible, body .cta-banner.cta3 .btn
 body .inf .inf__wrap p.inf__intro { font-size: clamp(1rem, 1.3vw, 1.6rem); line-height: 1.7; }
 body .inf p.inf__intro > * { display: block; white-space: nowrap; }
 body .inf p.inf__intro b { text-transform: uppercase; }
+
+/* home first section: solid orange with white text, as before */
+body.home #main > .inf { background: #DA5D3D; }
+body .inf .inf__tags li, body .inf .inf__wrap p.inf__intro > *, body .inf .inf__title, body .inf .inf__title span, body .inf .inf__title small { color: #fff; }
+body .inf .inf__tags li::before, body .inf .inf__tags li::after { background: #fff; color: #fff; }

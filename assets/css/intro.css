@@ -54,8 +54,9 @@ html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 10000
 .intro__word img { display: block; width: 100%; height: auto; }
 .intro__deck { position: relative; width: clamp(120px, 14vw, 270px); aspect-ratio: 1; }
 .intro__card { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; will-change: transform; }
-.intro__card > * { grid-area: 1 / 1; }
-.intro__card svg { width: 70%; height: 70%; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .2; }
+.intro__card > * { grid-area: 1 / 1; } /* the word sits in the middle of its artwork */
+.intro__card { align-content: center; }
+.intro__card img { width: auto; height: clamp(92px, 24vh, 230px); max-width: 100%; object-fit: contain; opacity: .55; } /* softened so the word over it stays readable */
 .intro__card span { position: relative; white-space: nowrap; color: #474B4E; font: 700 clamp(.82rem, 2vw, 2.3rem)/1 "Ubuntu", sans-serif; letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; }
 
 /* the orange scene: the word turns white and fades towards its foot */

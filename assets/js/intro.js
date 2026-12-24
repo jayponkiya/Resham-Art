@@ -101,14 +101,16 @@
   var dy = Math.min(half + side * 0.66 + (small ? 40 : vw * 0.02), vh / 2 - side * 0.66 - 8) / vh;
   var spots = [[-dx, -dy], [dx, -dy], [-dx, dy], [dx, dy]];
   // one word at a time, each shooting out from the centre to its own side
-  var first = 1.0, gap = 0.5, rise = 0.7;
+  var first = 1.0, gap = 0.75, rise = 0.7, say = 0.5; // the artwork arrives, then its word comes out of it
   Array.prototype.forEach.call(cards, function (card, i) {
     var s = spots[i];
     card.style.zIndex = cards.length - i;
     tl.fromTo(card, { x: 0, y: 0, scale: 0.2, opacity: 0 }, { x: s[0] * vw, y: s[1] * vh, scale: 1, opacity: 1, duration: rise, ease: "back.out(1.3)" }, "show+=" + (first + i * gap));
+    var word = card.querySelector("span");
+    tl.fromTo(word, { scale: 0.15, opacity: 0 }, { scale: 1, opacity: 1, duration: say, ease: "back.out(1.6)" }, "show+=" + (first + i * gap + rise));
   });
   tl.to(pct, { opacity: 0, duration: 0.3 }, "show+=" + first);
-  var spread = first + (cards.length - 1) * gap + rise;
+  var spread = first + (cards.length - 1) * gap + rise + say;
   tl.to(cards, { y: "-=14", duration: 0.45, stagger: 0.08, yoyo: true, repeat: 1, ease: "sine.inOut" }, "show+=" + spread);
   // ...and everything rushes past the viewer as the screen opens
   var out = landed + 1.15 + spread + 1.0;
