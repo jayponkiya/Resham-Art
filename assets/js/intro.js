@@ -93,22 +93,22 @@
     // the banner: letters rise, the deck pops in, then every card flies to its own spot around the word
     .fromTo(letters, { yPercent: 110, rotation: 12, opacity: 0 }, { yPercent: 0, rotation: 0, opacity: 1, duration: 0.7, stagger: 0.045, ease: "back.out(1.6)" }, "show+=0.3")
     .to(q(".intro__bg"), { opacity: 1, duration: 0.45, ease: "none" }, "show+=0.1")
-    .call(function () { intro.classList.add("is-orange"); }, null, "show+=0.3")
-    .fromTo(cards, { y: 120, scale: 0.4, opacity: 0, rotation: -90 }, { y: 0, scale: 1, opacity: 1, rotation: function (i) { return i % 2 ? 25 : -25; }, duration: 0.6, stagger: { each: 0.04, from: "end" }, ease: "back.out(1.5)" }, "show+=0.45");
-  // four cards around the word: two above, two below (spots are fractions of the screen)
+    .call(function () { intro.classList.add("is-orange"); }, null, "show+=0.3");
+  // four words with their icons around the title: two above, two below (spots are fractions of the screen)
   var small = vw < 576;
   var side = cards[0].offsetWidth, half = q(".intro__word").offsetHeight / 2;
-  var dx = small ? (side * 0.5 + 22) / vw : 0.13;
+  var dx = small ? 0.25 : 0.21;
   var dy = Math.min(half + side * 0.66 + (small ? 40 : vw * 0.02), vh / 2 - side * 0.66 - 8) / vh;
   var spots = [[-dx, -dy], [dx, -dy], [-dx, dy], [dx, dy]];
+  // one word at a time, each shooting out from the centre to its own side
+  var first = 1.0, gap = 0.5, rise = 0.7;
   Array.prototype.forEach.call(cards, function (card, i) {
-    var s = spots[i], at = "show+=" + (1.2 + i * 0.16);
+    var s = spots[i];
     card.style.zIndex = cards.length - i;
-    tl.to(card, { x: s[0] * vw, y: s[1] * vh, duration: 0.85, ease: "back.out(1.3)" }, at)
-      .fromTo(card, { rotationY: 180 }, { rotationY: 0, duration: 0.85, ease: "power2.out", immediateRender: false }, at);
+    tl.fromTo(card, { x: 0, y: 0, scale: 0.2, opacity: 0 }, { x: s[0] * vw, y: s[1] * vh, scale: 1, opacity: 1, duration: rise, ease: "back.out(1.3)" }, "show+=" + (first + i * gap));
   });
-  tl.to(pct, { opacity: 0, duration: 0.3 }, "show+=1.2");
-  var spread = 1.2 + (cards.length - 1) * 0.16 + 0.85;
+  tl.to(pct, { opacity: 0, duration: 0.3 }, "show+=" + first);
+  var spread = first + (cards.length - 1) * gap + rise;
   tl.to(cards, { y: "-=14", duration: 0.45, stagger: 0.08, yoyo: true, repeat: 1, ease: "sine.inOut" }, "show+=" + spread);
   // ...and everything rushes past the viewer as the screen opens
   var out = landed + 1.15 + spread + 1.0;

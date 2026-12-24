@@ -1,0 +1,13 @@
+/* buttons stay brand orange; build-css.js leaves this file out of the two-colour mapping */
+body .btn--primary, body .cta3__orb { background: #DA5D3D; border-color: #DA5D3D; color: #fff; }
+body .btn--primary:hover, body .btn--primary:focus-visible { background: #C94E30; border-color: #C94E30; color: #fff; }
+body .btn--whatsapp { background: #DA5D3D; border-color: #DA5D3D; color: #fff; }
+body .btn--whatsapp:hover, body .btn--whatsapp:focus-visible { background: #C94E30; border-color: #C94E30; color: #fff; }
+/* second-choice buttons (Call, Get Directions): orange outline */
+body .btn--call, body .cta-banner.cta3 .btn--call { color: #C94E30; border-color: #DA5D3D; }
+body .btn--call:hover, body .btn--call:focus-visible, body .cta-banner.cta3 .btn--call:hover { background: #DA5D3D; color: #fff; }
+
+/* home intro: four equal lines, the 2nd and 4th in capitals; none of them wraps */
+body .inf .inf__wrap p.inf__intro { font-size: clamp(1rem, 1.3vw, 1.6rem); line-height: 1.7; }
+body .inf p.inf__intro > * { display: block; white-space: nowrap; }
+body .inf p.inf__intro b { text-transform: uppercase; }

@@ -4,19 +4,20 @@
 body {
   background-color: #F8F5F4;
   background-image:
-    radial-gradient(70% 34% at 0% 34%, rgb(178 182 190 / .42), rgb(178 182 190 / 0) 100%),
-    radial-gradient(75% 36% at 100% 66%, rgb(255 170 128 / .38), rgb(255 170 128 / 0) 100%);
+    radial-gradient(75% 32% at 0% 34%, rgb(212 215 217 / .95), rgb(212 215 217 / 0) 100%),
+    radial-gradient(80% 32% at 100% 66%, rgb(244 201 181 / .95), rgb(244 201 181 / 0) 100%);
   background-size: 100% 1600px;
   background-repeat: repeat-y;
 }
 body #main > section:not(.inf):not(.sd-hero), body #main .section--alt, body .cta-banner.cta3, body .marquee, body .site-footer { background: transparent; }
 /* service pages scroll over a sticky photo, so their sections stay solid */
 body.service-page #main > section:not(.sd-hero) { background: #F8F5F4; }
-body.home #main > .inf { background: #DA5D3D; }
+body.home #main > .inf { background: transparent; }
 /* keep the logo on white over the orange */
 body.home .site-header .site-header__inner::before, body.home .site-header:not(.is-scrolled) .site-header__inner::before { background: #fff; border-color: #E6E1DF; }
-.inf .inf__tags li, .inf .inf__wrap p, .inf .inf__wrap p b, .inf .inf__wrap p strong, .inf .inf__wrap p span, .inf .inf__title, .inf .inf__title span { color: #fff; }
-.inf .inf__tags li::before, .inf .inf__tags li::after { background: #fff; color: #fff; }
+.inf .inf__tags li, .inf .inf__wrap p, .inf .inf__wrap p b, .inf .inf__wrap p strong, .inf .inf__wrap p span, .inf .inf__title { color: #474B4E; }
+.inf .inf__title span { color: #DA5D3D; }
+.inf .inf__tags li::before, .inf .inf__tags li::after { background: #DA5D3D; color: #DA5D3D; }
 
 /* larger intro lines in the first section */
 .inf .inf__wrap p { font-size: clamp(1.2rem, 1.55vw, 1.85rem); line-height: 1.55; }
@@ -42,3 +43,37 @@ html.intro-on .inf:not(.is-in) :is(.inf__tags li, .inf__wrap p, .inf__title, .in
 @keyframes inf-write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
 @keyframes inf-pop { from { opacity: 0; scale: 0; rotate: -90deg; } }
 @media (prefers-reduced-motion: reduce) { .inf.is-in * { animation: none !important; } }
+
+/* two swatches: grey C3 K20 (#D4D7D9) and peach M25 Y25 K5 (#F4C9B5); cards take turns */
+body .cat:nth-child(odd) { background: linear-gradient(165deg, #FAE3DA 0%, #fff 55%); border-color: #F4C9B5; }
+body .cat:nth-child(even) { background: linear-gradient(165deg, #E6E8E9 0%, #fff 55%); border-color: #D4D7D9; }
+body .site-footer { background: transparent; }
+
+
+/* numbers and underlined words in ink: the two pale colours cannot carry text */
+body .hl, body .odo, body .odo * { color: #2B2D2E; -webkit-text-fill-color: #2B2D2E; background-image: none; }
+
+body .jr__label strong { color: #2B2D2E; -webkit-text-fill-color: #2B2D2E; background-image: none; }
+body .show__title, body .show__info { color: #fff; }
+
+/* no visible breaks between sections */
+body .site-footer__bar { display: none; }
+body #main > section, body #main .marquee, body .cta-banner.cta3, body .site-footer, body .site-footer__bottom { border-block: 0; }
+body #main > section::before, body #main > section::after { border: 0; }
+/* the journey drawing sits straight on the page, without its own panel or sky */
+body .jr, body .jr-scroll { background: transparent; }
+body .jr svg rect[fill^="url(#jr"][width="1600"], body .jr svg rect[fill^="url(#jrv"][height] { display: none; }
+/* intro lines arrive one after another once the preloader is gone */
+.inf.is-in .inf__wrap p.inf__intro { animation: none; }
+.inf.is-in p.inf__intro > * { animation: inf-line .9s cubic-bezier(.22,1,.36,1) backwards; }
+.inf.is-in p.inf__intro > :nth-child(1) { animation-delay: .45s; }
+.inf.is-in p.inf__intro > :nth-child(2) { animation-delay: .7s; }
+.inf.is-in p.inf__intro > :nth-child(3) { animation-delay: .95s; }
+.inf.is-in p.inf__intro > :nth-child(4) { animation-delay: 1.2s; }
+@keyframes inf-line { from { opacity: 0; translate: -50px 0; clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
+@media (prefers-reduced-motion: reduce) { .inf.is-in p.inf__intro > * { animation: none; } }
+
+/* parent company mark beside the main logo, split off by a hairline */
+.site-header__venture { flex: none; width: auto; height: 22px; box-sizing: content-box; padding-left: 10px; margin-left: -6px; border-left: 1px solid #D4D7D9; }
+@media (min-width: 576px) { .site-header__venture { height: 34px; padding-left: 14px; margin-left: 0; } }
+@media (min-width: 1200px) { .site-header__venture { height: 46px; padding-left: 18px; margin-left: var(--space-2); } }

@@ -52,9 +52,11 @@ html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 10000
 .intro__word { display: flex; align-items: flex-end; width: 80vw; margin: 0; }
 .intro__word i { display: block; flex: none; opacity: 0; }
 .intro__word img { display: block; width: 100%; height: auto; }
-.intro__deck { position: relative; width: clamp(120px, 12.4vw, 240px); aspect-ratio: 1; }
-.intro__card { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; border-radius: 14%; background: #fff; will-change: transform; }
-.intro__card span { color: #101112; font: 700 clamp(.82rem, 1.35vw, 1.6rem)/1 "Ubuntu", sans-serif; letter-spacing: .02em; text-transform: uppercase; }
+.intro__deck { position: relative; width: clamp(120px, 14vw, 270px); aspect-ratio: 1; }
+.intro__card { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; will-change: transform; }
+.intro__card > * { grid-area: 1 / 1; }
+.intro__card svg { width: 70%; height: 70%; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .2; }
+.intro__card span { position: relative; white-space: nowrap; color: #474B4E; font: 700 clamp(.82rem, 2vw, 2.3rem)/1 "Ubuntu", sans-serif; letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; }
 
 /* the orange scene: the word turns white and fades towards its foot */
 .intro__bg { position: absolute; inset: 0; z-index: 1; background: #DA5D3D; opacity: 0; }
@@ -62,4 +64,4 @@ html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 10000
 .intro__word img { filter: brightness(0) invert(1); }
 .intro.is-orange .intro__skip { color: #fff; border-color: rgb(255 255 255 / .6); }
 .intro__skip { z-index: 2; }
-@media (max-width: 575px) { .intro__word { width: 88vw; } .intro__deck { width: 122px; } .intro__card span { font-size: .8rem; } }
+@media (max-width: 575px) { .intro__word { width: 88vw; } .intro__deck { width: 122px; } .intro__card span { font-size: .78rem; letter-spacing: .16em; margin-right: -.16em; } }
