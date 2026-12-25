@@ -16,3 +16,41 @@ body .inf p.inf__intro b { text-transform: uppercase; }
 body.home #main > .inf { background: #DA5D3D; }
 body .inf .inf__tags li, body .inf .inf__wrap p.inf__intro > *, body .inf .inf__title, body .inf .inf__title span, body .inf .inf__title small { color: #fff; }
 body .inf .inf__tags li::before, body .inf .inf__tags li::after { background: #fff; color: #fff; }
+
+/* ---- responsive: home first section and preloader ---- */
+/* phones and upright tablets: the section fills the screen; a taller loop gives the images more room */
+@media (max-width: 991px) and (orientation: portrait) {
+  body #main > .inf:first-child { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; padding-top: calc(var(--header-h) + var(--space-4)); }
+  body .inf .inf__wrap { width: 100%; }
+  body .inf .inf__stage { aspect-ratio: 930 / 760; max-width: 760px; margin-inline: auto; }
+}
+@media (max-width: 575px) {
+  body .inf .inf__tags { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 4px 28px; font-size: .78rem; }
+  body .inf .inf__tags li::before { display: none; }
+  body .inf .inf__wrap p.inf__intro { font-size: clamp(.95rem, 4.4vw, 1.2rem); }
+  .intro__deck { width: 42vw; }
+  .intro__card span { font-size: clamp(.68rem, 3.3vw, 1.1rem); }
+}
+/* phones held sideways: text beside the loop, all on one screen */
+@media (max-width: 991px) and (orientation: landscape) and (max-height: 560px) {
+  body #main > .inf:first-child { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-top: calc(var(--header-h) + 8px); padding-bottom: 8px; }
+  body .inf .inf__tags { margin-bottom: 4px; font-size: .75rem; }
+  body .inf .inf__wrap { width: 100%; grid-template-columns: minmax(200px, 30%) 1fr; gap: var(--space-3); align-items: center; }
+  body .inf .inf__right { order: 0; }
+  body .inf .inf__stage { max-width: calc((100svh - var(--header-h) - 60px) * 930 / 510); margin-inline: auto; }
+  body .inf .inf__wrap p.inf__intro { font-size: .85rem; text-align: left; }
+}
+/* very narrow phones: keep the menu button inside the header pill */
+@media (max-width: 359px) {
+  body .site-header__inner { gap: 4px; padding-inline: 8px; }
+  body .site-header__logo img { max-width: 78px; height: auto; }
+  body .site-header__marks .site-header__venture { height: 18px; padding-right: 4px; }
+  body .site-header__marks .site-header__since { height: 30px; }
+  body .site-header .nav-toggle { width: 36px; height: 36px; flex: none; }
+}
+/* preloader words on phones and upright tablets: larger and clearer over the artwork */
+@media (max-width: 991px) and (orientation: portrait) {
+  .intro__deck { width: 40vw; max-width: 320px; }
+  .intro__card span { font-size: clamp(.8rem, 3.8vw, 1.7rem); letter-spacing: .08em; margin-right: -.08em; color: #2B2D2E; }
+  .intro__card img { opacity: .45; }
+}
