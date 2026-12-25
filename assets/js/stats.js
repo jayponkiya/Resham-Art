@@ -53,6 +53,8 @@
       if (!animate) { items.forEach(function (it) { it.cols.forEach(function (c) { place(c, 1); }); }); return; }
       gsap.registerPlugin(ScrollTrigger);
       items.forEach(function (it) { it.cols.forEach(function (c) { c.style.top = "0em"; }); gsap.set(it.suf, { opacity: 0, scale: 0 }); });
+      // the cards swing up one after another
+      gsap.from(group.children, { opacity: 0, y: 90, rotationX: -55, transformPerspective: 900, duration: 0.9, stagger: 0.14, ease: "back.out(1.6)", clearProps: "transform,opacity", scrollTrigger: { trigger: group, start: "top 85%", once: true } });
       ScrollTrigger.create({
         trigger: group, start: "top 85%", once: true,
         onEnter: function () {
