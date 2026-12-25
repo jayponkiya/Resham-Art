@@ -54,3 +54,21 @@ body .inf .inf__tags li::before, body .inf .inf__tags li::after { background: #f
   .intro__card span { font-size: clamp(.8rem, 3.8vw, 1.7rem); letter-spacing: .08em; margin-right: -.08em; color: #2B2D2E; }
   .intro__card img { opacity: .45; }
 }
+/* phones: words at the top, a large loop in the middle, the statement anchored below */
+@media (max-width: 575px) and (orientation: portrait) {
+  body #main > .inf:first-child { justify-content: space-between; padding-bottom: 68px; }
+  body .inf .inf__tags { font-size: min(2.7vw, .85rem); letter-spacing: .02em; margin: 0; }
+  body .inf .inf__wrap { flex: 1; display: flex; flex-direction: column; align-items: stretch; justify-content: space-evenly; gap: var(--space-3); padding-inline: 0; margin: 0; max-width: none; }
+  body .inf .inf__right { order: 0; }
+  body .inf .inf__right { width: 100%; padding-inline: 14px; }
+  body .inf .inf__stage { aspect-ratio: 930 / 940; width: 100%; max-height: 56svh; }
+  body .inf .inf__title { left: 25%; font-size: 3.6vw; }
+  body .inf .inf__title span { font-size: 1.75em; }
+  body .inf .inf__wrap p.inf__intro { order: 1; margin: 0; padding-inline: 16px; text-align: center; font-size: 4.3vw; line-height: 1.6; }
+  body .inf p.inf__intro::before { content: ""; display: block; width: 44px; height: 3px; margin: 0 auto 14px; border-radius: 2px; background: #fff; }
+  body .inf p.inf__intro b { font-size: 1.22em; letter-spacing: .02em; }
+  /* preloader: smaller artwork */
+  .intro__deck { width: 34vw; }
+  .intro__card img { height: auto; width: 100%; max-height: 16svh; }
+  .intro__card span { font-size: 3.5vw; }
+}
